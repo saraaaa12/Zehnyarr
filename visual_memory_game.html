@@ -1,73 +1,1741 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f4ff"><title>ترتیب شکل‌ها | ذهن‌یار</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ترتیب شکل‌ها | ذهن‌یار</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--ink:#38344b;--muted:#817b91;--purple:#8875cf;--purple-dark:#6d5ab4;--lilac:#eee9ff;--pink:#ffe8ef;--mint:#e3f5ed;--yellow:#fff3ce;--line:#eeeaf3;--green:#25865d;--red:#c94c63}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#faf8ff,#f8f3ff 55%,#fff8f8);font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--ink);line-height:1.8}.wrap{max-width:900px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:20px;font-weight:900;text-decoration:none;color:var(--ink);display:flex;gap:9px;align-items:center}.brand-mark{background:var(--lilac);border-radius:13px;padding:4px 10px}.back{font-size:12px;color:var(--purple-dark);text-decoration:none;font-weight:700;background:white;border:1px solid var(--line);border-radius:12px;padding:8px 13px}
-.panel{background:#ffffffed;border:1px solid var(--line);border-radius:25px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #51456d0b}.intro{text-align:center;margin-bottom:22px}.eyebrow{display:inline-block;background:var(--lilac);color:var(--purple-dark);border-radius:30px;padding:4px 12px;font-size:11px;font-weight:800}.intro h1{font-size:clamp(25px,5vw,34px);margin:9px 0 3px}.intro p{margin:0;color:var(--muted);font-size:13px}
-.settings{margin-top:16px}.setting-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;margin:12px 0 5px}.setting-row strong{color:var(--purple-dark)}input[type=range]{width:100%;accent-color:var(--purple);cursor:pointer}.mode-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}.save-note{font-size:10px;color:var(--muted);text-align:center;margin:10px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:#faf9fd;border:1px solid var(--line);border-radius:15px;text-align:center;padding:9px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:19px}
-.stage{background:#faf9fd;border:1px solid var(--line);border-radius:19px;padding:18px;margin:16px 0}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.stage-head h2{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted)}.sequence{display:flex;justify-content:center;align-items:center;gap:clamp(7px,2vw,15px);flex-wrap:wrap;direction:ltr;min-height:90px;padding:12px 0}.shape{width:clamp(48px,10vw,65px);height:clamp(48px,10vw,65px);display:grid;place-items:center;background:white;border:2px solid #eae5f5;border-radius:16px;font-size:clamp(26px,5vw,36px);box-shadow:0 3px 8px #51456d0a}.shape.slot{border-style:dashed;color:#b9b3c5;background:#fff}.shape.good{border-color:#65bd91;background:#e8f7ef;color:var(--green)}.shape.bad{border-color:#e28b9b;background:#fff0f2;color:var(--red)}.shape .num{font-size:10px;align-self:start;justify-self:start;margin:1px 5px -15px 0;color:#9b94a8;direction:ltr}
-.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.option{min-height:68px;border:1px solid var(--line);background:white;border-radius:16px;font:inherit;font-size:31px;cursor:pointer;transition:.15s;box-shadow:0 3px 8px #51456d08}.option:hover:not(:disabled){transform:translateY(-2px);border-color:#c8bced}.option:disabled{opacity:.35;cursor:not-allowed}.option:focus-visible,button:focus-visible{outline:3px solid #b7a9e8;outline-offset:2px}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:13px;padding:10px 19px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:white;box-shadow:0 5px 12px #8875cf35}.secondary{background:var(--lilac);color:var(--purple-dark)}.ghost{background:#f5f3f8;color:#777187}.btn:disabled{opacity:.45;cursor:not-allowed}.message{text-align:center;min-height:30px;font-size:13px;font-weight:700;margin:10px 0 0}.message.good{color:var(--green)}.message.bad{color:var(--red)}.result{display:none;margin-top:18px;padding:15px;border-radius:17px;background:#f8f6fc;border:1px solid var(--line)}.result h3{margin:0 0 8px;font-size:14px}.result p{margin:4px 0;color:var(--muted);font-size:12px}.result .sequence{min-height:60px}.result .shape{width:42px;height:42px;font-size:23px;border-radius:12px}.legend{display:flex;gap:15px;justify-content:center;font-size:11px;color:var(--muted);margin-top:7px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}.green{background:#65bd91}.red{background:#e28b9b}.footer{text-align:center;color:#a09aab;font-size:10px;margin:18px 0}
-@media(max-width:520px){.wrap{padding:13px}.stats{gap:6px}.stat{padding:7px 3px}.options{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{padding:13px}.shape{border-radius:13px}}
-</style></head>
-<body><div class="wrap">
-<header><a class="brand" href="index.html"><span class="brand-mark">🧠</span> ذهن‌یار</a><a class="back" href="index.html">بازگشت به صفحه اصلی ←</a></header>
-<main class="panel">
-<section class="intro"><span class="eyebrow">تمرین توالی دیداری</span><h1>ترتیب شکل‌ها 🔷</h1><p>شکل‌ها را به خاطر بسپار و بعد همان ترتیب را دوباره بساز.</p></section>
-<section class="stage settings">
-  <div class="stage-head"><h2>تنظیم تمرین</h2><span class="hint">زمان بیشتر، فرصت بهتر برای به‌خاطر سپردن</span></div>
-  <label class="setting-row" for="timePerShape">زمان نمایش هر شکل <strong id="timeLabel">۱٫۵ ثانیه</strong></label>
-  <input id="timePerShape" type="range" min="1.5" max="2.5" step="0.5" value="1.5" aria-label="زمان نمایش هر شکل">
-  <div class="mode-actions"><button class="btn primary" id="stageModeBtn" type="button">مسیر ۲۰ مرحله‌ای</button><button class="btn secondary" id="practiceModeBtn" type="button">تمرین آزاد</button></div>
-  <div id="practiceControls" hidden>
-    <label class="setting-row" for="practiceLength">تعداد شکل‌ها در تمرین آزاد <strong id="lengthLabel">۴ شکل</strong></label>
-    <input id="practiceLength" type="range" min="2" max="4" step="1" value="4" aria-label="تعداد شکل‌ها در تمرین آزاد">
-    <p class="hint">چون هر شکل هم‌زمان یک ویژگی رنگی و یک ویژگی شکلی دارد، تمرین آزاد حداکثر ۴ شکل دارد (۸ ویژگی).</p>
+  :root{
+    --bg1:#f3f7ff; --bg2:#fdf5ff;
+    --card:#ffffff; --ink:#26324a; --ink-soft:#5b6784;
+    --brand:#6a7bff; --brand-d:#4d5ce0;
+    --good:#2fbf71; --good-d:#1f9a58;
+    --bad:#ff6b6b; --bad-d:#e04a4a;
+    --warn:#ffb347;
+    --shadow:0 10px 24px rgba(60,80,160,.12);
+    --shadow-sm:0 4px 12px rgba(60,80,160,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #dfe7ff 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #ffe6f3 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height:100dvh;
+    padding:16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .app{max-width:960px;margin:0 auto}
+
+  /* Header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border-radius:var(--radius);padding:12px 16px;
+    box-shadow:var(--shadow);margin-bottom:16px;
+    position:sticky;top:8px;z-index:20;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;font-size:18px;box-shadow:var(--shadow-sm)}
+  .topstats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{
+    background:#eef2ff;color:var(--ink);border-radius:999px;padding:8px 14px;
+    font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;
+  }
+  .chip small{color:var(--ink-soft);font-weight:600}
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;border:none;background:#eef2ff;color:var(--ink);
+    font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:#e0e7ff;transform:translateY(-1px)}
+
+  /* Progress path */
+  .progress-wrap{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+  .path{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .step{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#eef2ff;color:#96a0c2;font-size:12px;font-weight:800;transition:.2s;
+    border:2px solid transparent;
+  }
+  .step.done{background:linear-gradient(135deg,var(--good),#49d693);color:#fff}
+  .step.current{background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;transform:scale(1.15);box-shadow:0 6px 14px rgba(106,123,255,.45)}
+  .stars-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+  .star{color:#ffc83d;font-size:16px}
+
+  /* Screens */
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Big buttons */
+  .btn{
+    border:none;cursor:pointer;border-radius:18px;padding:16px 22px;font-size:17px;font-weight:800;
+    font-family:inherit;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),#8f6bff);box-shadow:0 8px 18px rgba(106,123,255,.35);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(106,123,255,.42)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:#eef2ff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn.secondary:hover{background:#e0e7ff}
+  .btn.good{background:linear-gradient(135deg,var(--good),#49d693);box-shadow:0 8px 18px rgba(47,191,113,.4)}
+  .btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none}
+  .btn.block{width:100%}
+  .btn.lg{font-size:19px;padding:18px 26px}
+
+  /* Hero / start */
+  .hero{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero h1{margin:0 0 6px;font-size:24px}
+  .hero p{margin:0 0 16px;color:var(--ink-soft);line-height:1.7}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Sets grid */
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:6px}
+  .set-card{
+    background:var(--card);border-radius:18px;padding:12px;text-align:center;cursor:pointer;
+    border:3px solid transparent;box-shadow:var(--shadow-sm);transition:.18s;user-select:none;
+  }
+  .set-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .set-card.selected{border-color:var(--brand);background:#f5f7ff}
+  .set-card .preview{display:flex;gap:4px;justify-content:center;align-items:center;height:64px;margin-bottom:6px}
+  .set-card .preview svg{width:34px;height:34px}
+  .set-card .name{font-weight:800;font-size:14px}
+  .set-card .check{color:var(--brand);font-size:12px;font-weight:800;height:16px}
+
+  /* Game area */
+  .game-panel{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .stage-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .stage-info .title{font-weight:800;font-size:18px}
+  .badge{background:#eef2ff;color:var(--brand-d);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+  .badge.colors{background:#fff3e0;color:#c47b00}
+
+  .sequence-zone{
+    background:linear-gradient(160deg,#f8faff,#f3f0ff);border:2px dashed #cdd6ff;border-radius:20px;
+    min-height:130px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .sequence-zone .placeholder{color:#96a0c2;font-weight:700;font-size:14px}
+  .slot{
+    width:70px;height:70px;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;transition:.25s;
+  }
+  .slot.showing{transform:scale(1.08);box-shadow:0 10px 22px rgba(106,123,255,.35)}
+  .slot.empty{background:transparent;box-shadow:none;border:2px dashed #cdd6ff}
+  .slot svg{width:52px;height:52px}
+
+  /* Answer tiles */
+  .answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:90px;margin-bottom:16px}
+  .tile{
+    width:80px;height:80px;border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;cursor:pointer;border:3px solid transparent;transition:.15s;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cdd6ff}
+  .tile svg{width:58px;height:58px;pointer-events:none}
+  .tile.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+  .tile.picked{animation:pop .25s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  /* chosen order display */
+  .chosen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:70px;
+    background:#f8faff;border-radius:16px;padding:10px;margin-bottom:14px}
+  .chosen .mini{width:56px;height:56px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center}
+  .chosen .mini svg{width:40px;height:40px}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap}
+  .feedback{
+    border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:14px;display:none;
+  }
+  .feedback.show{display:block;animation:fade .2s}
+  .feedback.ok{background:#e7fbf0;color:var(--good-d);border:2px solid #b8f0d2}
+  .feedback.err{background:#fff0f0;color:var(--bad-d);border:2px solid #ffd0d0}
+
+  /* Modal / settings */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(30,40,80,.45);display:none;align-items:center;justify-content:center;
+    padding:16px;z-index:100;backdrop-filter:blur(3px);
+  }
+  .modal-mask.show{display:flex}
+  .modal{
+    background:var(--card);border-radius:24px;padding:22px;max-width:520px;width:100%;
+    box-shadow:0 24px 60px rgba(20,30,80,.3);max-height:90dvh;overflow:auto;
+  }
+  .modal h2{margin:0 0 16px;font-size:20px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--ink-soft)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+  .range-val{min-width:64px;text-align:center;background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px}
+
+  .sets-grid.small .set-card{padding:8px}
+  .sets-grid.small .set-card .preview{height:44px}
+  .sets-grid.small .set-card .preview svg{width:24px;height:24px}
+  .sets-grid.small .set-card .name{font-size:12px}
+
+  /* Practice */
+  .practice .stage-info .title{color:var(--brand-d)}
+
+  @media (max-width:520px){
+    .topbar{padding:10px 12px;border-radius:18px}
+    .brand{font-size:16px}
+    .brand .dot{width:30px;height:30px}
+    .chip{padding:6px 10px;font-size:12px}
+    .slot{width:58px;height:58px}
+    .slot svg{width:42px;height:42px}
+    .tile{width:66px;height:66px}
+    .tile svg{width:46px;height:46px}
+    .chosen .mini{width:46px;height:46px}
+    .chosen .mini svg{width:32px;height:32px}
+    .btn{padding:14px 18px;font-size:15px}
+    .btn.lg{font-size:17px}
+    .hero h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot">🧠</span>
+      <span>ذهن‌یار</span>
+    </div>
+    <div class="topstats">
+      <div class="chip"><span>⭐</span><span id="scoreView">0</span><small>امتیاز</small></div>
+      <button class="icon-btn" id="settingsBtn" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screenStart">
+    <div class="hero">
+      <h1>ترتیب شکل‌ها</h1>
+      <p>به ترتیب نگاه کن، به خاطر بسپار و همون ترتیب رو انتخاب کن! هرچی جلوتر بری، رنگ‌های بیشتری وارد بازی می‌شن.</p>
+      <div class="hero-actions">
+        <button class="btn lg" id="startBtn">▶️ شروع بازی</button>
+        <button class="btn secondary lg" id="practiceBtn">🎈 تمرین آزاد</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 style="font-size:18px">مجموعه تصویری رو انتخاب کن</h1>
+      <p style="margin-bottom:10px">ظاهر آیتم‌های بازی رو از این هفت مجموعه انتخاب کن. انتخاب فعلی با رنگ بنفش مشخصه.</p>
+      <div class="sets-grid" id="startSetsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen" id="screenGame">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-head">
+        <span>مسیر پیشرفت</span>
+        <span id="progressText">مرحله ۱ از ۲۰</span>
+      </div>
+      <div class="path" id="pathRow"></div>
+      <div class="stars-row" id="starsRow"></div>
+    </div>
+
+    <div class="game-panel">
+      <div class="stage-info">
+        <div class="title" id="stageTitle">مرحله ۱</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="setBadge">حیوانات</span>
+          <span class="badge colors" id="colorBadge">۱ رنگ</span>
+        </div>
+      </div>
+
+      <div class="sequence-zone" id="sequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="chosen" id="chosenRow"></div>
+
+      <div class="answers" id="answersRow"></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="replayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="clearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="checkBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn good" id="nextStageBtn" style="display:none">مرحله بعد ⬅️</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="backToStartBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE SCREEN ============ -->
+  <section class="screen" id="screenPractice">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>تمرین آزاد</span>
+        <span id="practiceInfo">بدون محدودیت مرحله</span>
+      </div>
+    </div>
+    <div class="game-panel practice">
+      <div class="stage-info">
+        <div class="title">تمرین آزاد</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="practiceSetBadge">حیوانات</span>
+          <span class="badge colors" id="practiceColorBadge">۲ رنگ</span>
+        </div>
+      </div>
+      <div class="sequence-zone" id="pSequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+      <div class="feedback" id="pFeedback"></div>
+      <div class="chosen" id="pChosenRow"></div>
+      <div class="answers" id="pAnswersRow"></div>
+      <div class="controls">
+        <button class="btn secondary" id="pReplayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="pClearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="pCheckBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn secondary" id="pNewBtn">🎲 توالی جدید</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="pBackBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-mask" id="settingsMask">
+  <div class="modal">
+    <h2>⚙️ تنظیمات</h2>
+
+    <div class="field">
+      <label>مجموعه تصویری</label>
+      <div class="sets-grid small" id="settingsSetsGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>زمان نمایش هر آیتم</label>
+      <div class="range-row">
+        <input type="range" id="showTimeRange" min="400" max="2000" step="100" value="1000" />
+        <span class="range-val" id="showTimeVal">۱ ثانیه</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تعداد آیتم‌های هر توالی (در تمرین آزاد)</label>
+      <div class="range-row">
+        <input type="range" id="lenRange" min="2" max="4" step="1" value="3" />
+        <span class="range-val" id="lenVal">۳</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn secondary block" id="resetProgressBtn" style="flex:1">♻️ ریست پیشرفت</button>
+      <button class="btn block" id="closeSettingsBtn" style="flex:1">بستن</button>
+    </div>
   </div>
-  <p class="save-note" id="saveNote" aria-live="polite">پیشرفتت به‌طور خودکار در همین مرورگر ذخیره می‌شود.</p>
-</section>
-<div class="stats"><div class="stat"><small>مرحله</small><strong id="level">۱ از ۲۰</strong></div><div class="stat"><small>امتیاز</small><strong id="score">۰</strong></div><div class="stat"><small>پاسخ درست</small><strong id="correct">۰</strong></div></div>
-<section class="stage"><div class="stage-head"><h2 id="stageTitle">به ترتیب نگاه کن</h2><span class="hint" id="stageHint">شکل‌ها را به خاطر بسپار</span></div><div class="sequence" id="displaySequence" aria-live="polite"><div class="hint">برای شروع، دکمه را بزن.</div></div><div class="actions"><button class="btn primary" id="startBtn">شروع مرحله</button></div></section>
-<section class="stage" id="answerStage" hidden><div class="stage-head"><h2>حالا تو بساز!</h2><span class="hint" id="progress">۰ انتخاب از ۳</span></div><p class="hint" style="text-align:center;margin:5px 0">شکل‌ها را به همان ترتیبی که دیدی انتخاب کن.</p><div class="sequence" id="answerSlots"></div><div class="options" id="options"></div><div class="actions"><button class="btn secondary" id="undoBtn">حذف آخرین انتخاب</button><button class="btn primary" id="checkBtn">بررسی پاسخ</button><button class="btn ghost" id="clearBtn">پاک کردن همه</button></div><div class="message" id="message" aria-live="polite"></div></section>
-<section class="result" id="result"><h3>بررسی پاسخ</h3><p>ترتیب درست:</p><div class="sequence" id="correctRow"></div><p>ترتیبی که انتخاب کردی:</p><div class="sequence" id="userRow"></div><div class="legend"><span><i class="dot green"></i>جایگاه درست</span><span><i class="dot red"></i>جایگاه نادرست یا خالی</span></div><p id="resultText"></p><div class="actions"><button class="btn primary" id="nextBtn">مرحله بعد</button><button class="btn secondary" id="restartBtn" style="display:none">شروع دوباره</button><button class="btn ghost" id="newPracticeBtn" style="display:none">دنباله تازه</button></div></section>
-</main><div class="footer">ذهن‌یار · هر تمرین، یک تجربه‌ی تازه است 🌱</div></div>
+</div>
+
 <script>
-const BANK=['🔺','🟦','🟡','⭐','❤️','🟢','🔶','🌙','🟣','🔷','🍀','🟠','⬟','💜'];
-// بیست مرحله با افزایش تدریجی طول دنباله
-const lengths=[2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4];
-const SAVE_KEY='zehnyar_visual_sequence_progress_v2';
-let level=0,score=0,correctRounds=0,target=[],chosen=[],timer=null,phase='idle',checked=false;
-let practiceMode=false,practiceLength=4,timePerShape=1.5,gameFinished=false;
-const $=id=>document.getElementById(id);
-function faNum(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])}
-function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({level,score,correctRounds,timePerShape,gameFinished}))}catch(e){$('saveNote').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.'}}
-function loadProgress(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||!Number.isInteger(d.level))return false;level=Math.max(0,Math.min(19,d.level));score=Number(d.score)||0;correctRounds=Number(d.correctRounds)||0;gameFinished=Boolean(d.gameFinished);timePerShape=[1.5,2,2.5].includes(Number(d.timePerShape))?Number(d.timePerShape):1.5;$('timePerShape').value=String(timePerShape);$('timeLabel').textContent=faNum(timePerShape)+' ثانیه';$('saveNote').textContent=`پیشرفت قبلی بازیابی شد؛ ادامه از مرحله ${faNum(level+1)}.`;return true}catch(e){return false}}
-function updateStats(){$('level').textContent=practiceMode?'تمرین آزاد':(gameFinished?'۲۰ از ۲۰ · پایان':`${faNum(Math.min(level+1,20))} از ۲۰`);$('score').textContent=faNum(score);$('correct').textContent=faNum(correctRounds)}
-function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
-function currentLength(){return practiceMode?practiceLength:lengths[level]}
-function makeSequence(){target=shuffle(BANK).slice(0,currentLength());chosen=[];checked=false}
-function renderSequence(){ $('displaySequence').innerHTML='';target.forEach(s=>{const el=document.createElement('div');el.className='shape';el.textContent=s;$('displaySequence').append(el)}) }
-function showSequence(isReplay=false){clearTimer();if(!isReplay||!target.length)makeSequence();chosen=[];checked=false;phase='show';$('result').style.display='none';$('answerStage').hidden=true;$('startBtn').disabled=true;$('stageTitle').textContent='با دقت نگاه کن';$('stageHint').textContent='ترتیب شکل‌ها را به خاطر بسپار';renderSequence();let remaining=Math.round((1500+target.length*timePerShape*1000)/500)*500;$('stageHint').textContent=`${faNum((remaining/1000).toFixed(1))} ثانیه فرصت داری`;
-const tick=()=>{remaining-=500;if(remaining<=0){clearTimer();beginAnswer()}else{$('stageHint').textContent=`${faNum((remaining/1000).toFixed(1))} ثانیه`;timer=setTimeout(tick,500)}};timer=setTimeout(tick,500)}
-function startRound(){showSequence(false)}
-function replaySequence(){if(!target.length)return startRound();showSequence(true)}
-function beginAnswer(){phase='answer';$('displaySequence').innerHTML='<span class="hint">حالا نوبت توست؛ ترتیب را بساز.</span>';$('stageTitle').textContent='ترتیب را بازسازی کن';$('stageHint').textContent='برای انتخاب، روی شکل‌ها بزن';$('answerStage').hidden=false;$('startBtn').disabled=false;$('startBtn').textContent='نمایش دوباره';renderAnswer();renderOptions()}
-function renderAnswer(){const host=$('answerSlots');host.innerHTML='';for(let i=0;i<target.length;i++){const el=document.createElement('div');el.className='shape slot';el.textContent=chosen[i]||'؟';el.setAttribute('aria-label',`جایگاه ${i+1}: ${chosen[i]||'خالی'}`);host.append(el)}$('progress').textContent=`${faNum(chosen.length)} انتخاب از ${faNum(target.length)}`;$('undoBtn').disabled=chosen.length===0;$('checkBtn').disabled=checked}
-function renderOptions(){const host=$('options');host.innerHTML='';const extras=shuffle(BANK.filter(x=>!target.includes(x))).slice(0,Math.min(3,14-target.length));shuffle([...target,...extras]).forEach(s=>{const b=document.createElement('button');b.className='option';b.type='button';b.textContent=s;b.setAttribute('aria-label',`انتخاب ${s}`);b.disabled=chosen.includes(s)||checked;b.addEventListener('click',()=>selectShape(s));host.append(b)})}
-function selectShape(s){if(phase!=='answer'||checked||chosen.length>=target.length)return;chosen.push(s);renderAnswer();renderOptions();$('message').textContent='';$('message').className='message'}
-function undo(){if(checked||!chosen.length)return;chosen.pop();renderAnswer();renderOptions()}
-function clearChoices(){if(checked)return;chosen=[];renderAnswer();renderOptions();$('message').textContent=''}
-function check(){if(phase!=='answer'||checked)return;checked=true;clearTimer();const correctPos=target.filter((s,i)=>chosen[i]===s).length;const wrongSelections=chosen.filter((s,i)=>s!==target[i]).length;const missed=target.length-chosen.length;const perfect=correctPos===target.length;if(!practiceMode){score+=correctPos*10;if(perfect)correctRounds++;saveProgress()}$('message').textContent=perfect?'آفرین! ترتیب را کاملاً درست ساختی.':`از ${faNum(target.length)} جایگاه، ${faNum(correctPos)} جایگاه درست بود.`;$('message').className='message '+(perfect?'good':'bad');$('result').style.display='block';$('correctRow').innerHTML='';$('userRow').innerHTML='';target.forEach((s,i)=>{const c=document.createElement('div');c.className='shape good';c.textContent=s;$('correctRow').append(c);const u=document.createElement('div');u.className='shape '+(chosen[i]===s?'good':'bad');u.textContent=chosen[i]||'—';$('userRow').append(u)});$('resultText').textContent=`جایگاه درست: ${faNum(correctPos)} · انتخاب نادرست: ${faNum(wrongSelections)} · جایگاه خالی: ${faNum(missed)}`;$('nextBtn').style.display=(!practiceMode&&perfect)?'inline-block':'none';$('nextBtn').textContent=level===19?'پایان بازی':'مرحله بعد';$('newPracticeBtn').style.display=practiceMode?'inline-block':'none';$('checkBtn').disabled=true;renderOptions();updateStats()}
-function next(){if(practiceMode||!checked||chosen.length!==target.length||!target.every((s,i)=>chosen[i]===s))return;if(level<19){level++;saveProgress();updateStats();$('result').style.display='none';$('answerStage').hidden=true;$('displaySequence').innerHTML='<span class="hint">برای دیدن دنباله جدید آماده‌ای؟</span>';$('stageTitle').textContent='مرحله جدید';$('stageHint').textContent='با دقت نگاه کن';$('startBtn').textContent='شروع مرحله';$('startBtn').disabled=false;phase='idle'}else{gameFinished=true;saveProgress();updateStats();$('resultText').textContent+=' بازی ۲۰ مرحله‌ای تمام شد! امتیاز نهایی تو: '+faNum(score);$('nextBtn').disabled=true;$('restartBtn').style.display='inline-block';$('saveNote').textContent='همه ۲۰ مرحله را به پایان رساندی؛ نتیجه در همین مرورگر ذخیره شد.'}}
-function restart(){clearTimer();level=0;score=0;correctRounds=0;gameFinished=false;target=[];chosen=[];phase='idle';checked=false;practiceMode=false;$('nextBtn').disabled=false;$('restartBtn').style.display='none';$('result').style.display='none';$('answerStage').hidden=true;$('displaySequence').innerHTML='<span class="hint">برای شروع، دکمه را بزن.</span>';$('stageTitle').textContent='به ترتیب نگاه کن';$('stageHint').textContent='شکل‌ها را به خاطر بسپار';$('startBtn').textContent='شروع مرحله';$('startBtn').disabled=false;$('nextBtn').style.display='inline-block';$('newPracticeBtn').style.display='none';$('practiceControls').hidden=true;$('stageModeBtn').classList.add('primary');$('stageModeBtn').classList.remove('secondary');$('practiceModeBtn').classList.add('secondary');$('practiceModeBtn').classList.remove('primary');saveProgress();updateStats()}
-function setMode(practice){clearTimer();practiceMode=practice;target=[];chosen=[];phase='idle';checked=false;$('result').style.display='none';$('answerStage').hidden=true;$('startBtn').disabled=false;$('startBtn').textContent=practice?'شروع تمرین آزاد':'شروع مرحله';$('displaySequence').innerHTML=practice?'<span class="hint">تعداد شکل‌ها را انتخاب کن و تمرین را شروع کن.</span>':'<span class="hint">برای شروع مرحله، دکمه را بزن.</span>';$('stageTitle').textContent=practice?'تمرین آزاد':'به ترتیب نگاه کن';$('stageHint').textContent=practice?'بدون محدودیت مرحله‌ای تمرین کن':'شکل‌ها را به خاطر بسپار';$('practiceControls').hidden=!practice;$('nextBtn').style.display='inline-block';$('newPracticeBtn').style.display='none';$('stageModeBtn').classList.toggle('primary',!practice);$('stageModeBtn').classList.toggle('secondary',practice);$('practiceModeBtn').classList.toggle('primary',practice);$('practiceModeBtn').classList.toggle('secondary',!practice);updateStats()}
-$('startBtn').addEventListener('click',()=>{if(gameFinished&&!practiceMode){restart();startRound();return}phase==='answer'?replaySequence():startRound()});$('undoBtn').addEventListener('click',undo);$('clearBtn').addEventListener('click',clearChoices);$('checkBtn').addEventListener('click',check);$('nextBtn').addEventListener('click',next);$('restartBtn').addEventListener('click',restart);$('stageModeBtn').addEventListener('click',()=>setMode(false));$('practiceModeBtn').addEventListener('click',()=>setMode(true));$('newPracticeBtn').addEventListener('click',()=>{if(practiceMode)startRound()});
-$('timePerShape').addEventListener('input',e=>{timePerShape=Number(e.target.value);$('timeLabel').textContent=faNum(timePerShape)+' ثانیه';saveProgress()});$('practiceLength').addEventListener('input',e=>{practiceLength=Number(e.target.value);$('lengthLabel').textContent=faNum(practiceLength)+' شکل'});
-const restored=loadProgress();updateStats();if(restored){if(gameFinished){$('stageTitle').textContent='مسیر ۲۰ مرحله‌ای کامل شده است';$('stageHint').textContent='می‌توانی بازی را از ابتدا شروع کنی یا وارد تمرین آزاد شوی.';$('startBtn').textContent='شروع دوباره مسیر';$('restartBtn').style.display='inline-block';$('saveNote').textContent='پیشرفت کامل قبلی بازیابی شد.'}else{$('stageTitle').textContent='ادامه مسیر تمرین';$('stageHint').textContent=`از مرحله ${faNum(level+1)} ادامه بده`;$('saveNote').textContent=`پیشرفت قبلی بازیابی شد؛ مرحله ${faNum(level+1)} از ۲۰.`}}
-</script></body></html>
+/* =====================================================================
+   ذهن‌یار — بازی «ترتیب شکل‌ها» (نسخه بازطراحی‌شده)
+   تک‌فایل، بدون کتابخانه خارجی. RTL. ذخیره در localStorage.
+   ===================================================================== */
+
+/* ---------------------- 1) مجموعه‌های تصویری (SVG) --------------------- */
+/* هر مجموعه: { id, name, items:[{id,name,svg(color)}...] } — دقیقاً ۹ آیتم */
+
+const C = {
+  red:'#ff6b6b', orange:'#ffa94d', yellow:'#ffd43b', green:'#51cf66',
+  teal:'#22c1c3', blue:'#4dabf7', purple:'#a78bfa', pink:'#f783ac',
+  brown:'#c08552', gray:'#9aa5b1'
+};
+
+function svgWrap(inner){ return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+/* حیوانات */
+const ANIMALS = [
+  {id:'cat', name:'گربه', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="40" rx="18" ry="16" fill="${c}"/>
+    <path d="M18 26 L14 12 L26 20 Z" fill="${c}"/>
+    <path d="M46 26 L50 12 L38 20 Z" fill="${c}"/>
+    <circle cx="25" cy="38" r="2.4" fill="#26324a"/>
+    <circle cx="39" cy="38" r="2.4" fill="#26324a"/>
+    <path d="M30 45 q2 3 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 44 L8 42 M18 48 L9 49 M46 44 L56 42 M46 48 L55 49" stroke="#26324a" stroke-width="1.6" stroke-linecap="round"/>`)},
+  {id:'rabbit', name:'خرگوش', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="42" rx="15" ry="14" fill="${c}"/>
+    <ellipse cx="24" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(-10 24 20)"/>
+    <ellipse cx="40" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(10 40 20)"/>
+    <circle cx="26" cy="40" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="40" r="2.2" fill="#26324a"/>
+    <path d="M30 46 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="49" r="2" fill="#f783ac"/>`)},
+  {id:'bear', name:'خرس', svg:c=>svgWrap(`
+    <circle cx="20" cy="20" r="7" fill="${c}"/>
+    <circle cx="44" cy="20" r="7" fill="${c}"/>
+    <circle cx="32" cy="36" r="19" fill="${c}"/>
+    <ellipse cx="32" cy="42" rx="9" ry="7" fill="#ffffff" opacity=".55"/>
+    <circle cx="26" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="32" cy="40" r="2.4" fill="#26324a"/>`)},
+  {id:'fox', name:'روباه', svg:c=>svgWrap(`
+    <path d="M10 16 L20 22 L14 30 Z" fill="${c}"/>
+    <path d="M54 16 L44 22 L50 30 Z" fill="${c}"/>
+    <path d="M14 26 Q32 14 50 26 L44 46 Q32 54 20 46 Z" fill="${c}"/>
+    <path d="M22 34 L26 38 L22 40 Z" fill="#26324a"/>
+    <path d="M42 34 L38 38 L42 40 Z" fill="#26324a"/>
+    <ellipse cx="32" cy="46" rx="5" ry="3.4" fill="#26324a"/>`)},
+  {id:'lion', name:'شیر', svg:c=>svgWrap(`
+    <circle cx="32" cy="34" r="22" fill="#ffb347"/>
+    <circle cx="32" cy="34" r="15" fill="${c}"/>
+    <circle cx="26" cy="32" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="32" r="2.2" fill="#26324a"/>
+    <path d="M28 40 q4 4 8 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="39" r="2" fill="#26324a"/>`)},
+  {id:'frog', name:'قورباغه', svg:c=>svgWrap(`
+    <circle cx="20" cy="24" r="8" fill="${c}"/>
+    <circle cx="44" cy="24" r="8" fill="${c}"/>
+    <ellipse cx="32" cy="40" rx="20" ry="14" fill="${c}"/>
+    <circle cx="20" cy="24" r="3.4" fill="#ffffff"/><circle cx="20" cy="24" r="1.6" fill="#26324a"/>
+    <circle cx="44" cy="24" r="3.4" fill="#ffffff"/><circle cx="44" cy="24" r="1.6" fill="#26324a"/>
+    <path d="M24 44 q8 5 16 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)},
+  {id:'panda', name:'پاندا', svg:c=>svgWrap(`
+    <circle cx="18" cy="20" r="8" fill="#26324a"/>
+    <circle cx="46" cy="20" r="8" fill="#26324a"/>
+    <circle cx="32" cy="36" r="20" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+    <ellipse cx="24" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <ellipse cx="40" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <circle cx="32" cy="42" r="3" fill="#26324a"/>`)},
+  {id:'owl', name:'جغد', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="36" rx="18" ry="20" fill="${c}"/>
+    <circle cx="25" cy="30" r="6" fill="#fff"/><circle cx="25" cy="30" r="3" fill="#26324a"/>
+    <circle cx="39" cy="30" r="6" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#26324a"/>
+    <path d="M30 42 L32 46 L34 42 Z" fill="#ffb347"/>
+    <path d="M14 20 L22 24 L16 28 Z" fill="${c}"/>
+    <path d="M50 20 L42 24 L48 28 Z" fill="${c}"/>`)},
+  {id:'dog', name:'سگ', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="38" rx="18" ry="17" fill="${c}"/>
+    <ellipse cx="14" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(20 14 32)"/>
+    <ellipse cx="50" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(-20 50 32)"/>
+    <circle cx="26" cy="36" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="36" r="2.3" fill="#26324a"/>
+    <ellipse cx="32" cy="44" rx="4" ry="3" fill="#26324a"/>
+    <path d="M30 50 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)}
+];
+
+/* اشکال هندسی */
+const SHAPES = [
+  {id:'circle', name:'دایره', svg:c=>svgWrap(`<circle cx="32" cy="32" r="24" fill="${c}"/>`)},
+  {id:'square', name:'مربع', svg:c=>svgWrap(`<rect x="10" y="10" width="44" height="44" rx="8" fill="${c}"/>`)},
+  {id:'triangle', name:'مثلث', svg:c=>svgWrap(`<path d="M32 8 L56 52 L8 52 Z" fill="${c}" stroke-linejoin="round"/>`)},
+  {id:'star', name:'ستاره', svg:c=>svgWrap(`<path d="M32 6 L40 24 L58 26 L44 38 L49 56 L32 46 L15 56 L20 38 L6 26 L24 24 Z" fill="${c}"/>`)},
+  {id:'heart', name:'قلب', svg:c=>svgWrap(`<path d="M32 54 C10 40 8 22 20 16 C27 13 32 20 32 20 C32 20 37 13 44 16 C56 22 54 40 32 54 Z" fill="${c}"/>`)},
+  {id:'diamond', name:'لوزی', svg:c=><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ترتیب شکل‌ها | ذهن‌یار</title>
+<style>
+  :root{
+    --bg1:#f3f7ff; --bg2:#fdf5ff;
+    --card:#ffffff; --ink:#26324a; --ink-soft:#5b6784;
+    --brand:#6a7bff; --brand-d:#4d5ce0;
+    --good:#2fbf71; --good-d:#1f9a58;
+    --bad:#ff6b6b; --bad-d:#e04a4a;
+    --warn:#ffb347;
+    --shadow:0 10px 24px rgba(60,80,160,.12);
+    --shadow-sm:0 4px 12px rgba(60,80,160,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #dfe7ff 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #ffe6f3 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height:100dvh;
+    padding:16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .app{max-width:960px;margin:0 auto}
+
+  /* Header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border-radius:var(--radius);padding:12px 16px;
+    box-shadow:var(--shadow);margin-bottom:16px;
+    position:sticky;top:8px;z-index:20;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;font-size:18px;box-shadow:var(--shadow-sm)}
+  .topstats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{
+    background:#eef2ff;color:var(--ink);border-radius:999px;padding:8px 14px;
+    font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;
+  }
+  .chip small{color:var(--ink-soft);font-weight:600}
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;border:none;background:#eef2ff;color:var(--ink);
+    font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:#e0e7ff;transform:translateY(-1px)}
+
+  /* Progress path */
+  .progress-wrap{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+  .path{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .step{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#eef2ff;color:#96a0c2;font-size:12px;font-weight:800;transition:.2s;
+    border:2px solid transparent;
+  }
+  .step.done{background:linear-gradient(135deg,var(--good),#49d693);color:#fff}
+  .step.current{background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;transform:scale(1.15);box-shadow:0 6px 14px rgba(106,123,255,.45)}
+  .stars-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+  .star{color:#ffc83d;font-size:16px}
+
+  /* Screens */
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Big buttons */
+  .btn{
+    border:none;cursor:pointer;border-radius:18px;padding:16px 22px;font-size:17px;font-weight:800;
+    font-family:inherit;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),#8f6bff);box-shadow:0 8px 18px rgba(106,123,255,.35);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(106,123,255,.42)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:#eef2ff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn.secondary:hover{background:#e0e7ff}
+  .btn.good{background:linear-gradient(135deg,var(--good),#49d693);box-shadow:0 8px 18px rgba(47,191,113,.4)}
+  .btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none}
+  .btn.block{width:100%}
+  .btn.lg{font-size:19px;padding:18px 26px}
+
+  /* Hero / start */
+  .hero{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero h1{margin:0 0 6px;font-size:24px}
+  .hero p{margin:0 0 16px;color:var(--ink-soft);line-height:1.7}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Sets grid */
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:6px}
+  .set-card{
+    background:var(--card);border-radius:18px;padding:12px;text-align:center;cursor:pointer;
+    border:3px solid transparent;box-shadow:var(--shadow-sm);transition:.18s;user-select:none;
+  }
+  .set-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .set-card.selected{border-color:var(--brand);background:#f5f7ff}
+  .set-card .preview{display:flex;gap:4px;justify-content:center;align-items:center;height:64px;margin-bottom:6px}
+  .set-card .preview svg{width:34px;height:34px}
+  .set-card .name{font-weight:800;font-size:14px}
+  .set-card .check{color:var(--brand);font-size:12px;font-weight:800;height:16px}
+
+  /* Game area */
+  .game-panel{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .stage-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .stage-info .title{font-weight:800;font-size:18px}
+  .badge{background:#eef2ff;color:var(--brand-d);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+  .badge.colors{background:#fff3e0;color:#c47b00}
+
+  .sequence-zone{
+    background:linear-gradient(160deg,#f8faff,#f3f0ff);border:2px dashed #cdd6ff;border-radius:20px;
+    min-height:130px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .sequence-zone .placeholder{color:#96a0c2;font-weight:700;font-size:14px}
+  .slot{
+    width:70px;height:70px;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;transition:.25s;
+  }
+  .slot.showing{transform:scale(1.08);box-shadow:0 10px 22px rgba(106,123,255,.35)}
+  .slot.empty{background:transparent;box-shadow:none;border:2px dashed #cdd6ff}
+  .slot svg{width:52px;height:52px}
+
+  /* Answer tiles */
+  .answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:90px;margin-bottom:16px}
+  .tile{
+    width:80px;height:80px;border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;cursor:pointer;border:3px solid transparent;transition:.15s;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cdd6ff}
+  .tile svg{width:58px;height:58px;pointer-events:none}
+  .tile.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+  .tile.picked{animation:pop .25s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  /* chosen order display */
+  .chosen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:70px;
+    background:#f8faff;border-radius:16px;padding:10px;margin-bottom:14px}
+  .chosen .mini{width:56px;height:56px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center}
+  .chosen .mini svg{width:40px;height:40px}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap}
+  .feedback{
+    border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:14px;display:none;
+  }
+  .feedback.show{display:block;animation:fade .2s}
+  .feedback.ok{background:#e7fbf0;color:var(--good-d);border:2px solid #b8f0d2}
+  .feedback.err{background:#fff0f0;color:var(--bad-d);border:2px solid #ffd0d0}
+
+  /* Modal / settings */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(30,40,80,.45);display:none;align-items:center;justify-content:center;
+    padding:16px;z-index:100;backdrop-filter:blur(3px);
+  }
+  .modal-mask.show{display:flex}
+  .modal{
+    background:var(--card);border-radius:24px;padding:22px;max-width:520px;width:100%;
+    box-shadow:0 24px 60px rgba(20,30,80,.3);max-height:90dvh;overflow:auto;
+  }
+  .modal h2{margin:0 0 16px;font-size:20px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--ink-soft)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+  .range-val{min-width:64px;text-align:center;background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px}
+
+  .sets-grid.small .set-card{padding:8px}
+  .sets-grid.small .set-card .preview{height:44px}
+  .sets-grid.small .set-card .preview svg{width:24px;height:24px}
+  .sets-grid.small .set-card .name{font-size:12px}
+
+  /* Practice */
+  .practice .stage-info .title{color:var(--brand-d)}
+
+  @media (max-width:520px){
+    .topbar{padding:10px 12px;border-radius:18px}
+    .brand{font-size:16px}
+    .brand .dot{width:30px;height:30px}
+    .chip{padding:6px 10px;font-size:12px}
+    .slot{width:58px;height:58px}
+    .slot svg{width:42px;height:42px}
+    .tile{width:66px;height:66px}
+    .tile svg{width:46px;height:46px}
+    .chosen .mini{width:46px;height:46px}
+    .chosen .mini svg{width:32px;height:32px}
+    .btn{padding:14px 18px;font-size:15px}
+    .btn.lg{font-size:17px}
+    .hero h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot">🧠</span>
+      <span>ذهن‌یار</span>
+    </div>
+    <div class="topstats">
+      <div class="chip"><span>⭐</span><span id="scoreView">0</span><small>امتیاز</small></div>
+      <button class="icon-btn" id="settingsBtn" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screenStart">
+    <div class="hero">
+      <h1>ترتیب شکل‌ها</h1>
+      <p>به ترتیب نگاه کن، به خاطر بسپار و همون ترتیب رو انتخاب کن! هرچی جلوتر بری، رنگ‌های بیشتری وارد بازی می‌شن.</p>
+      <div class="hero-actions">
+        <button class="btn lg" id="startBtn">▶️ شروع بازی</button>
+        <button class="btn secondary lg" id="practiceBtn">🎈 تمرین آزاد</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 style="font-size:18px">مجموعه تصویری رو انتخاب کن</h1>
+      <p style="margin-bottom:10px">ظاهر آیتم‌های بازی رو از این هفت مجموعه انتخاب کن. انتخاب فعلی با رنگ بنفش مشخصه.</p>
+      <div class="sets-grid" id="startSetsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen" id="screenGame">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-head">
+        <span>مسیر پیشرفت</span>
+        <span id="progressText">مرحله ۱ از ۲۰</span>
+      </div>
+      <div class="path" id="pathRow"></div>
+      <div class="stars-row" id="starsRow"></div>
+    </div>
+
+    <div class="game-panel">
+      <div class="stage-info">
+        <div class="title" id="stageTitle">مرحله ۱</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="setBadge">حیوانات</span>
+          <span class="badge colors" id="colorBadge">۱ رنگ</span>
+        </div>
+      </div>
+
+      <div class="sequence-zone" id="sequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="chosen" id="chosenRow"></div>
+
+      <div class="answers" id="answersRow"></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="replayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="clearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="checkBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn good" id="nextStageBtn" style="display:none">مرحله بعد ⬅️</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="backToStartBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE SCREEN ============ -->
+  <section class="screen" id="screenPractice">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>تمرین آزاد</span>
+        <span id="practiceInfo">بدون محدودیت مرحله</span>
+      </div>
+    </div>
+    <div class="game-panel practice">
+      <div class="stage-info">
+        <div class="title">تمرین آزاد</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="practiceSetBadge">حیوانات</span>
+          <span class="badge colors" id="practiceColorBadge">۲ رنگ</span>
+        </div>
+      </div>
+      <div class="sequence-zone" id="pSequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+      <div class="feedback" id="pFeedback"></div>
+      <div class="chosen" id="pChosenRow"></div>
+      <div class="answers" id="pAnswersRow"></div>
+      <div class="controls">
+        <button class="btn secondary" id="pReplayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="pClearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="pCheckBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn secondary" id="pNewBtn">🎲 توالی جدید</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="pBackBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-mask" id="settingsMask">
+  <div class="modal">
+    <h2>⚙️ تنظیمات</h2>
+
+    <div class="field">
+      <label>مجموعه تصویری</label>
+      <div class="sets-grid small" id="settingsSetsGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>زمان نمایش هر آیتم</label>
+      <div class="range-row">
+        <input type="range" id="showTimeRange" min="400" max="2000" step="100" value="1000" />
+        <span class="range-val" id="showTimeVal">۱ ثانیه</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تعداد آیتم‌های هر توالی (در تمرین آزاد)</label>
+      <div class="range-row">
+        <input type="range" id="lenRange" min="2" max="4" step="1" value="3" />
+        <span class="range-val" id="lenVal">۳</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn secondary block" id="resetProgressBtn" style="flex:1">♻️ ریست پیشرفت</button>
+      <button class="btn block" id="closeSettingsBtn" style="flex:1">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ذهن‌یار — بازی «ترتیب شکل‌ها» (نسخه بازطراحی‌شده)
+   تک‌فایل، بدون کتابخانه خارجی. RTL. ذخیره در localStorage.
+   ===================================================================== */
+
+/* ---------------------- 1) مجموعه‌های تصویری (SVG) --------------------- */
+/* هر مجموعه: { id, name, items:[{id,name,svg(color)}...] } — دقیقاً ۹ آیتم */
+
+const C = {
+  red:'#ff6b6b', orange:'#ffa94d', yellow:'#ffd43b', green:'#51cf66',
+  teal:'#22c1c3', blue:'#4dabf7', purple:'#a78bfa', pink:'#f783ac',
+  brown:'#c08552', gray:'#9aa5b1'
+};
+
+function svgWrap(inner){ return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+/* حیوانات */
+const ANIMALS = [
+  {id:'cat', name:'گربه', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="40" rx="18" ry="16" fill="${c}"/>
+    <path d="M18 26 L14 12 L26 20 Z" fill="${c}"/>
+    <path d="M46 26 L50 12 L38 20 Z" fill="${c}"/>
+    <circle cx="25" cy="38" r="2.4" fill="#26324a"/>
+    <circle cx="39" cy="38" r="2.4" fill="#26324a"/>
+    <path d="M30 45 q2 3 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 44 L8 42 M18 48 L9 49 M46 44 L56 42 M46 48 L55 49" stroke="#26324a" stroke-width="1.6" stroke-linecap="round"/>`)},
+  {id:'rabbit', name:'خرگوش', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="42" rx="15" ry="14" fill="${c}"/>
+    <ellipse cx="24" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(-10 24 20)"/>
+    <ellipse cx="40" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(10 40 20)"/>
+    <circle cx="26" cy="40" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="40" r="2.2" fill="#26324a"/>
+    <path d="M30 46 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="49" r="2" fill="#f783ac"/>`)},
+  {id:'bear', name:'خرس', svg:c=>svgWrap(`
+    <circle cx="20" cy="20" r="7" fill="${c}"/>
+    <circle cx="44" cy="20" r="7" fill="${c}"/>
+    <circle cx="32" cy="36" r="19" fill="${c}"/>
+    <ellipse cx="32" cy="42" rx="9" ry="7" fill="#ffffff" opacity=".55"/>
+    <circle cx="26" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="32" cy="40" r="2.4" fill="#26324a"/>`)},
+  {id:'fox', name:'روباه', svg:c=>svgWrap(`
+    <path d="M10 16 L20 22 L14 30 Z" fill="${c}"/>
+    <path d="M54 16 L44 22 L50 30 Z" fill="${c}"/>
+    <path d="M14 26 Q32 14 50 26 L44 46 Q32 54 20 46 Z" fill="${c}"/>
+    <path d="M22 34 L26 38 L22 40 Z" fill="#26324a"/>
+    <path d="M42 34 L38 38 L42 40 Z" fill="#26324a"/>
+    <ellipse cx="32" cy="46" rx="5" ry="3.4" fill="#26324a"/>`)},
+  {id:'lion', name:'شیر', svg:c=>svgWrap(`
+    <circle cx="32" cy="34" r="22" fill="#ffb347"/>
+    <circle cx="32" cy="34" r="15" fill="${c}"/>
+    <circle cx="26" cy="32" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="32" r="2.2" fill="#26324a"/>
+    <path d="M28 40 q4 4 8 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="39" r="2" fill="#26324a"/>`)},
+  {id:'frog', name:'قورباغه', svg:c=>svgWrap(`
+    <circle cx="20" cy="24" r="8" fill="${c}"/>
+    <circle cx="44" cy="24" r="8" fill="${c}"/>
+    <ellipse cx="32" cy="40" rx="20" ry="14" fill="${c}"/>
+    <circle cx="20" cy="24" r="3.4" fill="#ffffff"/><circle cx="20" cy="24" r="1.6" fill="#26324a"/>
+    <circle cx="44" cy="24" r="3.4" fill="#ffffff"/><circle cx="44" cy="24" r="1.6" fill="#26324a"/>
+    <path d="M24 44 q8 5 16 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)},
+  {id:'panda', name:'پاندا', svg:c=>svgWrap(`
+    <circle cx="18" cy="20" r="8" fill="#26324a"/>
+    <circle cx="46" cy="20" r="8" fill="#26324a"/>
+    <circle cx="32" cy="36" r="20" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+    <ellipse cx="24" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <ellipse cx="40" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <circle cx="32" cy="42" r="3" fill="#26324a"/>`)},
+  {id:'owl', name:'جغد', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="36" rx="18" ry="20" fill="${c}"/>
+    <circle cx="25" cy="30" r="6" fill="#fff"/><circle cx="25" cy="30" r="3" fill="#26324a"/>
+    <circle cx="39" cy="30" r="6" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#26324a"/>
+    <path d="M30 42 L32 46 L34 42 Z" fill="#ffb347"/>
+    <path d="M14 20 L22 24 L16 28 Z" fill="${c}"/>
+    <path d="M50 20 L42 24 L48 28 Z" fill="${c}"/>`)},
+  {id:'dog', name:'سگ', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="38" rx="18" ry="17" fill="${c}"/>
+    <ellipse cx="14" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(20 14 32)"/>
+    <ellipse cx="50" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(-20 50 32)"/>
+    <circle cx="26" cy="36" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="36" r="2.3" fill="#26324a"/>
+    <ellipse cx="32" cy="44" rx="4" ry="3" fill="#26324a"/>
+    <path d="M30 50 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)}
+];
+
+/* اشکال هندسی */
+const SHAPES = [
+  {id:'circle', name:'دایره', svg:c=>svgWrap(`<circle cx="32" cy="32" r="24" fill="${c}"/>`)},
+  {id:'square', name:'مربع', svg:c=>svgWrap(`<rect x="10" y="10" width="44" height="44" rx="8" fill="${c}"/>`)},
+  {id:'triangle', name:'مثلث', svg:c=>svgWrap(`<path d="M32 8 L56 52 L8 52 Z" fill="${c}" stroke-linejoin="round"/>`)},
+  {id:'star', name:'ستاره', svg:c=>svgWrap(`<path d="M32 6 L40 24 L58 26 L44 38 L49 56 L32 46 L15 56 L20 38 L6 26 L24 24 Z" fill="${c}"/>`)},
+  {id:'heart', name:'قلب', svg:c=>svgWrap(`<path d="M32 54 C10 40 8 22 20 16 C27 13 32 20 32 20 C32 20 37 13 44 16 C56 22 54 40 32 54 Z" fill="${c}"/>`)},
+  {id:'diamond', name:'لوزی', svg:c=><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ترتیب شکل‌ها | ذهن‌یار</title>
+<style>
+  :root{
+    --bg1:#f3f7ff; --bg2:#fdf5ff;
+    --card:#ffffff; --ink:#26324a; --ink-soft:#5b6784;
+    --brand:#6a7bff; --brand-d:#4d5ce0;
+    --good:#2fbf71; --good-d:#1f9a58;
+    --bad:#ff6b6b; --bad-d:#e04a4a;
+    --warn:#ffb347;
+    --shadow:0 10px 24px rgba(60,80,160,.12);
+    --shadow-sm:0 4px 12px rgba(60,80,160,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #dfe7ff 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #ffe6f3 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height:100dvh;
+    padding:16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .app{max-width:960px;margin:0 auto}
+
+  /* Header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border-radius:var(--radius);padding:12px 16px;
+    box-shadow:var(--shadow);margin-bottom:16px;
+    position:sticky;top:8px;z-index:20;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;font-size:18px;box-shadow:var(--shadow-sm)}
+  .topstats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{
+    background:#eef2ff;color:var(--ink);border-radius:999px;padding:8px 14px;
+    font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;
+  }
+  .chip small{color:var(--ink-soft);font-weight:600}
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;border:none;background:#eef2ff;color:var(--ink);
+    font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:#e0e7ff;transform:translateY(-1px)}
+
+  /* Progress path */
+  .progress-wrap{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+  .path{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .step{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#eef2ff;color:#96a0c2;font-size:12px;font-weight:800;transition:.2s;
+    border:2px solid transparent;
+  }
+  .step.done{background:linear-gradient(135deg,var(--good),#49d693);color:#fff}
+  .step.current{background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;transform:scale(1.15);box-shadow:0 6px 14px rgba(106,123,255,.45)}
+  .stars-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+  .star{color:#ffc83d;font-size:16px}
+
+  /* Screens */
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Big buttons */
+  .btn{
+    border:none;cursor:pointer;border-radius:18px;padding:16px 22px;font-size:17px;font-weight:800;
+    font-family:inherit;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),#8f6bff);box-shadow:0 8px 18px rgba(106,123,255,.35);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(106,123,255,.42)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:#eef2ff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn.secondary:hover{background:#e0e7ff}
+  .btn.good{background:linear-gradient(135deg,var(--good),#49d693);box-shadow:0 8px 18px rgba(47,191,113,.4)}
+  .btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none}
+  .btn.block{width:100%}
+  .btn.lg{font-size:19px;padding:18px 26px}
+
+  /* Hero / start */
+  .hero{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero h1{margin:0 0 6px;font-size:24px}
+  .hero p{margin:0 0 16px;color:var(--ink-soft);line-height:1.7}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Sets grid */
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:6px}
+  .set-card{
+    background:var(--card);border-radius:18px;padding:12px;text-align:center;cursor:pointer;
+    border:3px solid transparent;box-shadow:var(--shadow-sm);transition:.18s;user-select:none;
+  }
+  .set-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .set-card.selected{border-color:var(--brand);background:#f5f7ff}
+  .set-card .preview{display:flex;gap:4px;justify-content:center;align-items:center;height:64px;margin-bottom:6px}
+  .set-card .preview svg{width:34px;height:34px}
+  .set-card .name{font-weight:800;font-size:14px}
+  .set-card .check{color:var(--brand);font-size:12px;font-weight:800;height:16px}
+
+  /* Game area */
+  .game-panel{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .stage-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .stage-info .title{font-weight:800;font-size:18px}
+  .badge{background:#eef2ff;color:var(--brand-d);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+  .badge.colors{background:#fff3e0;color:#c47b00}
+
+  .sequence-zone{
+    background:linear-gradient(160deg,#f8faff,#f3f0ff);border:2px dashed #cdd6ff;border-radius:20px;
+    min-height:130px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .sequence-zone .placeholder{color:#96a0c2;font-weight:700;font-size:14px}
+  .slot{
+    width:70px;height:70px;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;transition:.25s;
+  }
+  .slot.showing{transform:scale(1.08);box-shadow:0 10px 22px rgba(106,123,255,.35)}
+  .slot.empty{background:transparent;box-shadow:none;border:2px dashed #cdd6ff}
+  .slot svg{width:52px;height:52px}
+
+  /* Answer tiles */
+  .answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:90px;margin-bottom:16px}
+  .tile{
+    width:80px;height:80px;border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;cursor:pointer;border:3px solid transparent;transition:.15s;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cdd6ff}
+  .tile svg{width:58px;height:58px;pointer-events:none}
+  .tile.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+  .tile.picked{animation:pop .25s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  /* chosen order display */
+  .chosen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:70px;
+    background:#f8faff;border-radius:16px;padding:10px;margin-bottom:14px}
+  .chosen .mini{width:56px;height:56px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center}
+  .chosen .mini svg{width:40px;height:40px}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap}
+  .feedback{
+    border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:14px;display:none;
+  }
+  .feedback.show{display:block;animation:fade .2s}
+  .feedback.ok{background:#e7fbf0;color:var(--good-d);border:2px solid #b8f0d2}
+  .feedback.err{background:#fff0f0;color:var(--bad-d);border:2px solid #ffd0d0}
+
+  /* Modal / settings */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(30,40,80,.45);display:none;align-items:center;justify-content:center;
+    padding:16px;z-index:100;backdrop-filter:blur(3px);
+  }
+  .modal-mask.show{display:flex}
+  .modal{
+    background:var(--card);border-radius:24px;padding:22px;max-width:520px;width:100%;
+    box-shadow:0 24px 60px rgba(20,30,80,.3);max-height:90dvh;overflow:auto;
+  }
+  .modal h2{margin:0 0 16px;font-size:20px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--ink-soft)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+  .range-val{min-width:64px;text-align:center;background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px}
+
+  .sets-grid.small .set-card{padding:8px}
+  .sets-grid.small .set-card .preview{height:44px}
+  .sets-grid.small .set-card .preview svg{width:24px;height:24px}
+  .sets-grid.small .set-card .name{font-size:12px}
+
+  /* Practice */
+  .practice .stage-info .title{color:var(--brand-d)}
+
+  @media (max-width:520px){
+    .topbar{padding:10px 12px;border-radius:18px}
+    .brand{font-size:16px}
+    .brand .dot{width:30px;height:30px}
+    .chip{padding:6px 10px;font-size:12px}
+    .slot{width:58px;height:58px}
+    .slot svg{width:42px;height:42px}
+    .tile{width:66px;height:66px}
+    .tile svg{width:46px;height:46px}
+    .chosen .mini{width:46px;height:46px}
+    .chosen .mini svg{width:32px;height:32px}
+    .btn{padding:14px 18px;font-size:15px}
+    .btn.lg{font-size:17px}
+    .hero h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot">🧠</span>
+      <span>ذهن‌یار</span>
+    </div>
+    <div class="topstats">
+      <div class="chip"><span>⭐</span><span id="scoreView">0</span><small>امتیاز</small></div>
+      <button class="icon-btn" id="settingsBtn" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screenStart">
+    <div class="hero">
+      <h1>ترتیب شکل‌ها</h1>
+      <p>به ترتیب نگاه کن، به خاطر بسپار و همون ترتیب رو انتخاب کن! هرچی جلوتر بری، رنگ‌های بیشتری وارد بازی می‌شن.</p>
+      <div class="hero-actions">
+        <button class="btn lg" id="startBtn">▶️ شروع بازی</button>
+        <button class="btn secondary lg" id="practiceBtn">🎈 تمرین آزاد</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 style="font-size:18px">مجموعه تصویری رو انتخاب کن</h1>
+      <p style="margin-bottom:10px">ظاهر آیتم‌های بازی رو از این هفت مجموعه انتخاب کن. انتخاب فعلی با رنگ بنفش مشخصه.</p>
+      <div class="sets-grid" id="startSetsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen" id="screenGame">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-head">
+        <span>مسیر پیشرفت</span>
+        <span id="progressText">مرحله ۱ از ۲۰</span>
+      </div>
+      <div class="path" id="pathRow"></div>
+      <div class="stars-row" id="starsRow"></div>
+    </div>
+
+    <div class="game-panel">
+      <div class="stage-info">
+        <div class="title" id="stageTitle">مرحله ۱</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="setBadge">حیوانات</span>
+          <span class="badge colors" id="colorBadge">۱ رنگ</span>
+        </div>
+      </div>
+
+      <div class="sequence-zone" id="sequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="chosen" id="chosenRow"></div>
+
+      <div class="answers" id="answersRow"></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="replayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="clearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="checkBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn good" id="nextStageBtn" style="display:none">مرحله بعد ⬅️</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="backToStartBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE SCREEN ============ -->
+  <section class="screen" id="screenPractice">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>تمرین آزاد</span>
+        <span id="practiceInfo">بدون محدودیت مرحله</span>
+      </div>
+    </div>
+    <div class="game-panel practice">
+      <div class="stage-info">
+        <div class="title">تمرین آزاد</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="practiceSetBadge">حیوانات</span>
+          <span class="badge colors" id="practiceColorBadge">۲ رنگ</span>
+        </div>
+      </div>
+      <div class="sequence-zone" id="pSequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+      <div class="feedback" id="pFeedback"></div>
+      <div class="chosen" id="pChosenRow"></div>
+      <div class="answers" id="pAnswersRow"></div>
+      <div class="controls">
+        <button class="btn secondary" id="pReplayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="pClearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="pCheckBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn secondary" id="pNewBtn">🎲 توالی جدید</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="pBackBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-mask" id="settingsMask">
+  <div class="modal">
+    <h2>⚙️ تنظیمات</h2>
+
+    <div class="field">
+      <label>مجموعه تصویری</label>
+      <div class="sets-grid small" id="settingsSetsGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>زمان نمایش هر آیتم</label>
+      <div class="range-row">
+        <input type="range" id="showTimeRange" min="400" max="2000" step="100" value="1000" />
+        <span class="range-val" id="showTimeVal">۱ ثانیه</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تعداد آیتم‌های هر توالی (در تمرین آزاد)</label>
+      <div class="range-row">
+        <input type="range" id="lenRange" min="2" max="4" step="1" value="3" />
+        <span class="range-val" id="lenVal">۳</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn secondary block" id="resetProgressBtn" style="flex:1">♻️ ریست پیشرفت</button>
+      <button class="btn block" id="closeSettingsBtn" style="flex:1">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ذهن‌یار — بازی «ترتیب شکل‌ها» (نسخه بازطراحی‌شده)
+   تک‌فایل، بدون کتابخانه خارجی. RTL. ذخیره در localStorage.
+   ===================================================================== */
+
+/* ---------------------- 1) مجموعه‌های تصویری (SVG) --------------------- */
+/* هر مجموعه: { id, name, items:[{id,name,svg(color)}...] } — دقیقاً ۹ آیتم */
+
+const C = {
+  red:'#ff6b6b', orange:'#ffa94d', yellow:'#ffd43b', green:'#51cf66',
+  teal:'#22c1c3', blue:'#4dabf7', purple:'#a78bfa', pink:'#f783ac',
+  brown:'#c08552', gray:'#9aa5b1'
+};
+
+function svgWrap(inner){ return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+/* حیوانات */
+const ANIMALS = [
+  {id:'cat', name:'گربه', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="40" rx="18" ry="16" fill="${c}"/>
+    <path d="M18 26 L14 12 L26 20 Z" fill="${c}"/>
+    <path d="M46 26 L50 12 L38 20 Z" fill="${c}"/>
+    <circle cx="25" cy="38" r="2.4" fill="#26324a"/>
+    <circle cx="39" cy="38" r="2.4" fill="#26324a"/>
+    <path d="M30 45 q2 3 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 44 L8 42 M18 48 L9 49 M46 44 L56 42 M46 48 L55 49" stroke="#26324a" stroke-width="1.6" stroke-linecap="round"/>`)},
+  {id:'rabbit', name:'خرگوش', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="42" rx="15" ry="14" fill="${c}"/>
+    <ellipse cx="24" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(-10 24 20)"/>
+    <ellipse cx="40" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(10 40 20)"/>
+    <circle cx="26" cy="40" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="40" r="2.2" fill="#26324a"/>
+    <path d="M30 46 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="49" r="2" fill="#f783ac"/>`)},
+  {id:'bear', name:'خرس', svg:c=>svgWrap(`
+    <circle cx="20" cy="20" r="7" fill="${c}"/>
+    <circle cx="44" cy="20" r="7" fill="${c}"/>
+    <circle cx="32" cy="36" r="19" fill="${c}"/>
+    <ellipse cx="32" cy="42" rx="9" ry="7" fill="#ffffff" opacity=".55"/>
+    <circle cx="26" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="32" cy="40" r="2.4" fill="#26324a"/>`)},
+  {id:'fox', name:'روباه', svg:c=>svgWrap(`
+    <path d="M10 16 L20 22 L14 30 Z" fill="${c}"/>
+    <path d="M54 16 L44 22 L50 30 Z" fill="${c}"/>
+    <path d="M14 26 Q32 14 50 26 L44 46 Q32 54 20 46 Z" fill="${c}"/>
+    <path d="M22 34 L26 38 L22 40 Z" fill="#26324a"/>
+    <path d="M42 34 L38 38 L42 40 Z" fill="#26324a"/>
+    <ellipse cx="32" cy="46" rx="5" ry="3.4" fill="#26324a"/>`)},
+  {id:'lion', name:'شیر', svg:c=>svgWrap(`
+    <circle cx="32" cy="34" r="22" fill="#ffb347"/>
+    <circle cx="32" cy="34" r="15" fill="${c}"/>
+    <circle cx="26" cy="32" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="32" r="2.2" fill="#26324a"/>
+    <path d="M28 40 q4 4 8 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="39" r="2" fill="#26324a"/>`)},
+  {id:'frog', name:'قورباغه', svg:c=>svgWrap(`
+    <circle cx="20" cy="24" r="8" fill="${c}"/>
+    <circle cx="44" cy="24" r="8" fill="${c}"/>
+    <ellipse cx="32" cy="40" rx="20" ry="14" fill="${c}"/>
+    <circle cx="20" cy="24" r="3.4" fill="#ffffff"/><circle cx="20" cy="24" r="1.6" fill="#26324a"/>
+    <circle cx="44" cy="24" r="3.4" fill="#ffffff"/><circle cx="44" cy="24" r="1.6" fill="#26324a"/>
+    <path d="M24 44 q8 5 16 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)},
+  {id:'panda', name:'پاندا', svg:c=>svgWrap(`
+    <circle cx="18" cy="20" r="8" fill="#26324a"/>
+    <circle cx="46" cy="20" r="8" fill="#26324a"/>
+    <circle cx="32" cy="36" r="20" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+    <ellipse cx="24" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <ellipse cx="40" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <circle cx="32" cy="42" r="3" fill="#26324a"/>`)},
+  {id:'owl', name:'جغد', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="36" rx="18" ry="20" fill="${c}"/>
+    <circle cx="25" cy="30" r="6" fill="#fff"/><circle cx="25" cy="30" r="3" fill="#26324a"/>
+    <circle cx="39" cy="30" r="6" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#26324a"/>
+    <path d="M30 42 L32 46 L34 42 Z" fill="#ffb347"/>
+    <path d="M14 20 L22 24 L16 28 Z" fill="${c}"/>
+    <path d="M50 20 L42 24 L48 28 Z" fill="${c}"/>`)},
+  {id:'dog', name:'سگ', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="38" rx="18" ry="17" fill="${c}"/>
+    <ellipse cx="14" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(20 14 32)"/>
+    <ellipse cx="50" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(-20 50 32)"/>
+    <circle cx="26" cy="36" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="36" r="2.3" fill="#26324a"/>
+    <ellipse cx="32" cy="44" rx="4" ry="3" fill="#26324a"/>
+    <path d="M30 50 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)}
+];
+
+/* اشکال هندسی */
+const SHAPES = [
+  {id:'circle', name:'دایره', svg:c=>svgWrap(`<circle cx="32" cy="32" r="24" fill="${c}"/>`)},
+  {id:'square', name:'مربع', svg:c=>svgWrap(`<rect x="10" y="10" width="44" height="44" rx="8" fill="${c}"/>`)},
+  {id:'triangle', name:'مثلث', svg:c=>svgWrap(`<path d="M32 8 L56 52 L8 52 Z" fill="${c}" stroke-linejoin="round"/>`)},
+  {id:'star', name:'ستاره', svg:c=>svgWrap(`<path d="M32 6 L40 24 L58 26 L44 38 L49 56 L32 46 L15 56 L20 38 L6 26 L24 24 Z" fill="${c}"/>`)},
+  {id:'heart', name:'قلب', svg:c=>svgWrap(`<path d="M32 54 C10 40 8 22 20 16 C27 13 32 20 32 20 C32 20 37 13 44 16 C56 22 54 40 32 54 Z" fill="${c}"/>`)},
+  {id:'diamond', name:'لوزی', svg:c=><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ترتیب شکل‌ها | ذهن‌یار</title>
+<style>
+  :root{
+    --bg1:#f3f7ff; --bg2:#fdf5ff;
+    --card:#ffffff; --ink:#26324a; --ink-soft:#5b6784;
+    --brand:#6a7bff; --brand-d:#4d5ce0;
+    --good:#2fbf71; --good-d:#1f9a58;
+    --bad:#ff6b6b; --bad-d:#e04a4a;
+    --warn:#ffb347;
+    --shadow:0 10px 24px rgba(60,80,160,.12);
+    --shadow-sm:0 4px 12px rgba(60,80,160,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #dfe7ff 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #ffe6f3 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height:100dvh;
+    padding:16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .app{max-width:960px;margin:0 auto}
+
+  /* Header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border-radius:var(--radius);padding:12px 16px;
+    box-shadow:var(--shadow);margin-bottom:16px;
+    position:sticky;top:8px;z-index:20;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;font-size:18px;box-shadow:var(--shadow-sm)}
+  .topstats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{
+    background:#eef2ff;color:var(--ink);border-radius:999px;padding:8px 14px;
+    font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;
+  }
+  .chip small{color:var(--ink-soft);font-weight:600}
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;border:none;background:#eef2ff;color:var(--ink);
+    font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:#e0e7ff;transform:translateY(-1px)}
+
+  /* Progress path */
+  .progress-wrap{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+  .path{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .step{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#eef2ff;color:#96a0c2;font-size:12px;font-weight:800;transition:.2s;
+    border:2px solid transparent;
+  }
+  .step.done{background:linear-gradient(135deg,var(--good),#49d693);color:#fff}
+  .step.current{background:linear-gradient(135deg,var(--brand),#9d6bff);color:#fff;transform:scale(1.15);box-shadow:0 6px 14px rgba(106,123,255,.45)}
+  .stars-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+  .star{color:#ffc83d;font-size:16px}
+
+  /* Screens */
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Big buttons */
+  .btn{
+    border:none;cursor:pointer;border-radius:18px;padding:16px 22px;font-size:17px;font-weight:800;
+    font-family:inherit;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),#8f6bff);box-shadow:0 8px 18px rgba(106,123,255,.35);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(106,123,255,.42)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:#eef2ff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn.secondary:hover{background:#e0e7ff}
+  .btn.good{background:linear-gradient(135deg,var(--good),#49d693);box-shadow:0 8px 18px rgba(47,191,113,.4)}
+  .btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none}
+  .btn.block{width:100%}
+  .btn.lg{font-size:19px;padding:18px 26px}
+
+  /* Hero / start */
+  .hero{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero h1{margin:0 0 6px;font-size:24px}
+  .hero p{margin:0 0 16px;color:var(--ink-soft);line-height:1.7}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Sets grid */
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:6px}
+  .set-card{
+    background:var(--card);border-radius:18px;padding:12px;text-align:center;cursor:pointer;
+    border:3px solid transparent;box-shadow:var(--shadow-sm);transition:.18s;user-select:none;
+  }
+  .set-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .set-card.selected{border-color:var(--brand);background:#f5f7ff}
+  .set-card .preview{display:flex;gap:4px;justify-content:center;align-items:center;height:64px;margin-bottom:6px}
+  .set-card .preview svg{width:34px;height:34px}
+  .set-card .name{font-weight:800;font-size:14px}
+  .set-card .check{color:var(--brand);font-size:12px;font-weight:800;height:16px}
+
+  /* Game area */
+  .game-panel{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .stage-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .stage-info .title{font-weight:800;font-size:18px}
+  .badge{background:#eef2ff;color:var(--brand-d);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+  .badge.colors{background:#fff3e0;color:#c47b00}
+
+  .sequence-zone{
+    background:linear-gradient(160deg,#f8faff,#f3f0ff);border:2px dashed #cdd6ff;border-radius:20px;
+    min-height:130px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .sequence-zone .placeholder{color:#96a0c2;font-weight:700;font-size:14px}
+  .slot{
+    width:70px;height:70px;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;transition:.25s;
+  }
+  .slot.showing{transform:scale(1.08);box-shadow:0 10px 22px rgba(106,123,255,.35)}
+  .slot.empty{background:transparent;box-shadow:none;border:2px dashed #cdd6ff}
+  .slot svg{width:52px;height:52px}
+
+  /* Answer tiles */
+  .answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:90px;margin-bottom:16px}
+  .tile{
+    width:80px;height:80px;border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;cursor:pointer;border:3px solid transparent;transition:.15s;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cdd6ff}
+  .tile svg{width:58px;height:58px;pointer-events:none}
+  .tile.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+  .tile.picked{animation:pop .25s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  /* chosen order display */
+  .chosen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:70px;
+    background:#f8faff;border-radius:16px;padding:10px;margin-bottom:14px}
+  .chosen .mini{width:56px;height:56px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center}
+  .chosen .mini svg{width:40px;height:40px}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap}
+  .feedback{
+    border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:14px;display:none;
+  }
+  .feedback.show{display:block;animation:fade .2s}
+  .feedback.ok{background:#e7fbf0;color:var(--good-d);border:2px solid #b8f0d2}
+  .feedback.err{background:#fff0f0;color:var(--bad-d);border:2px solid #ffd0d0}
+
+  /* Modal / settings */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(30,40,80,.45);display:none;align-items:center;justify-content:center;
+    padding:16px;z-index:100;backdrop-filter:blur(3px);
+  }
+  .modal-mask.show{display:flex}
+  .modal{
+    background:var(--card);border-radius:24px;padding:22px;max-width:520px;width:100%;
+    box-shadow:0 24px 60px rgba(20,30,80,.3);max-height:90dvh;overflow:auto;
+  }
+  .modal h2{margin:0 0 16px;font-size:20px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--ink-soft)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+  .range-val{min-width:64px;text-align:center;background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px}
+
+  .sets-grid.small .set-card{padding:8px}
+  .sets-grid.small .set-card .preview{height:44px}
+  .sets-grid.small .set-card .preview svg{width:24px;height:24px}
+  .sets-grid.small .set-card .name{font-size:12px}
+
+  /* Practice */
+  .practice .stage-info .title{color:var(--brand-d)}
+
+  @media (max-width:520px){
+    .topbar{padding:10px 12px;border-radius:18px}
+    .brand{font-size:16px}
+    .brand .dot{width:30px;height:30px}
+    .chip{padding:6px 10px;font-size:12px}
+    .slot{width:58px;height:58px}
+    .slot svg{width:42px;height:42px}
+    .tile{width:66px;height:66px}
+    .tile svg{width:46px;height:46px}
+    .chosen .mini{width:46px;height:46px}
+    .chosen .mini svg{width:32px;height:32px}
+    .btn{padding:14px 18px;font-size:15px}
+    .btn.lg{font-size:17px}
+    .hero h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot">🧠</span>
+      <span>ذهن‌یار</span>
+    </div>
+    <div class="topstats">
+      <div class="chip"><span>⭐</span><span id="scoreView">0</span><small>امتیاز</small></div>
+      <button class="icon-btn" id="settingsBtn" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screenStart">
+    <div class="hero">
+      <h1>ترتیب شکل‌ها</h1>
+      <p>به ترتیب نگاه کن، به خاطر بسپار و همون ترتیب رو انتخاب کن! هرچی جلوتر بری، رنگ‌های بیشتری وارد بازی می‌شن.</p>
+      <div class="hero-actions">
+        <button class="btn lg" id="startBtn">▶️ شروع بازی</button>
+        <button class="btn secondary lg" id="practiceBtn">🎈 تمرین آزاد</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 style="font-size:18px">مجموعه تصویری رو انتخاب کن</h1>
+      <p style="margin-bottom:10px">ظاهر آیتم‌های بازی رو از این هفت مجموعه انتخاب کن. انتخاب فعلی با رنگ بنفش مشخصه.</p>
+      <div class="sets-grid" id="startSetsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen" id="screenGame">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-head">
+        <span>مسیر پیشرفت</span>
+        <span id="progressText">مرحله ۱ از ۲۰</span>
+      </div>
+      <div class="path" id="pathRow"></div>
+      <div class="stars-row" id="starsRow"></div>
+    </div>
+
+    <div class="game-panel">
+      <div class="stage-info">
+        <div class="title" id="stageTitle">مرحله ۱</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="setBadge">حیوانات</span>
+          <span class="badge colors" id="colorBadge">۱ رنگ</span>
+        </div>
+      </div>
+
+      <div class="sequence-zone" id="sequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="chosen" id="chosenRow"></div>
+
+      <div class="answers" id="answersRow"></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="replayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="clearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="checkBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn good" id="nextStageBtn" style="display:none">مرحله بعد ⬅️</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="backToStartBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE SCREEN ============ -->
+  <section class="screen" id="screenPractice">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>تمرین آزاد</span>
+        <span id="practiceInfo">بدون محدودیت مرحله</span>
+      </div>
+    </div>
+    <div class="game-panel practice">
+      <div class="stage-info">
+        <div class="title">تمرین آزاد</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="practiceSetBadge">حیوانات</span>
+          <span class="badge colors" id="practiceColorBadge">۲ رنگ</span>
+        </div>
+      </div>
+      <div class="sequence-zone" id="pSequenceZone">
+        <div class="placeholder">دکمه «نمایش توالی» رو بزن</div>
+      </div>
+      <div class="feedback" id="pFeedback"></div>
+      <div class="chosen" id="pChosenRow"></div>
+      <div class="answers" id="pAnswersRow"></div>
+      <div class="controls">
+        <button class="btn secondary" id="pReplayBtn">🔁 نمایش دوباره</button>
+        <button class="btn secondary" id="pClearBtn">🧹 پاک کردن</button>
+        <button class="btn" id="pCheckBtn" disabled>✅ بررسی پاسخ</button>
+        <button class="btn secondary" id="pNewBtn">🎲 توالی جدید</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" id="pBackBtn">🏠 بازگشت به خانه</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-mask" id="settingsMask">
+  <div class="modal">
+    <h2>⚙️ تنظیمات</h2>
+
+    <div class="field">
+      <label>مجموعه تصویری</label>
+      <div class="sets-grid small" id="settingsSetsGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>زمان نمایش هر آیتم</label>
+      <div class="range-row">
+        <input type="range" id="showTimeRange" min="400" max="2000" step="100" value="1000" />
+        <span class="range-val" id="showTimeVal">۱ ثانیه</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تعداد آیتم‌های هر توالی (در تمرین آزاد)</label>
+      <div class="range-row">
+        <input type="range" id="lenRange" min="2" max="4" step="1" value="3" />
+        <span class="range-val" id="lenVal">۳</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn secondary block" id="resetProgressBtn" style="flex:1">♻️ ریست پیشرفت</button>
+      <button class="btn block" id="closeSettingsBtn" style="flex:1">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ذهن‌یار — بازی «ترتیب شکل‌ها» (نسخه بازطراحی‌شده)
+   تک‌فایل، بدون کتابخانه خارجی. RTL. ذخیره در localStorage.
+   ===================================================================== */
+
+/* ---------------------- 1) مجموعه‌های تصویری (SVG) --------------------- */
+/* هر مجموعه: { id, name, items:[{id,name,svg(color)}...] } — دقیقاً ۹ آیتم */
+
+const C = {
+  red:'#ff6b6b', orange:'#ffa94d', yellow:'#ffd43b', green:'#51cf66',
+  teal:'#22c1c3', blue:'#4dabf7', purple:'#a78bfa', pink:'#f783ac',
+  brown:'#c08552', gray:'#9aa5b1'
+};
+
+function svgWrap(inner){ return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+/* حیوانات */
+const ANIMALS = [
+  {id:'cat', name:'گربه', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="40" rx="18" ry="16" fill="${c}"/>
+    <path d="M18 26 L14 12 L26 20 Z" fill="${c}"/>
+    <path d="M46 26 L50 12 L38 20 Z" fill="${c}"/>
+    <circle cx="25" cy="38" r="2.4" fill="#26324a"/>
+    <circle cx="39" cy="38" r="2.4" fill="#26324a"/>
+    <path d="M30 45 q2 3 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 44 L8 42 M18 48 L9 49 M46 44 L56 42 M46 48 L55 49" stroke="#26324a" stroke-width="1.6" stroke-linecap="round"/>`)},
+  {id:'rabbit', name:'خرگوش', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="42" rx="15" ry="14" fill="${c}"/>
+    <ellipse cx="24" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(-10 24 20)"/>
+    <ellipse cx="40" cy="20" rx="4" ry="12" fill="${c}" transform="rotate(10 40 20)"/>
+    <circle cx="26" cy="40" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="40" r="2.2" fill="#26324a"/>
+    <path d="M30 46 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="49" r="2" fill="#f783ac"/>`)},
+  {id:'bear', name:'خرس', svg:c=>svgWrap(`
+    <circle cx="20" cy="20" r="7" fill="${c}"/>
+    <circle cx="44" cy="20" r="7" fill="${c}"/>
+    <circle cx="32" cy="36" r="19" fill="${c}"/>
+    <ellipse cx="32" cy="42" rx="9" ry="7" fill="#ffffff" opacity=".55"/>
+    <circle cx="26" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="34" r="2.3" fill="#26324a"/>
+    <circle cx="32" cy="40" r="2.4" fill="#26324a"/>`)},
+  {id:'fox', name:'روباه', svg:c=>svgWrap(`
+    <path d="M10 16 L20 22 L14 30 Z" fill="${c}"/>
+    <path d="M54 16 L44 22 L50 30 Z" fill="${c}"/>
+    <path d="M14 26 Q32 14 50 26 L44 46 Q32 54 20 46 Z" fill="${c}"/>
+    <path d="M22 34 L26 38 L22 40 Z" fill="#26324a"/>
+    <path d="M42 34 L38 38 L42 40 Z" fill="#26324a"/>
+    <ellipse cx="32" cy="46" rx="5" ry="3.4" fill="#26324a"/>`)},
+  {id:'lion', name:'شیر', svg:c=>svgWrap(`
+    <circle cx="32" cy="34" r="22" fill="#ffb347"/>
+    <circle cx="32" cy="34" r="15" fill="${c}"/>
+    <circle cx="26" cy="32" r="2.2" fill="#26324a"/>
+    <circle cx="38" cy="32" r="2.2" fill="#26324a"/>
+    <path d="M28 40 q4 4 8 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="39" r="2" fill="#26324a"/>`)},
+  {id:'frog', name:'قورباغه', svg:c=>svgWrap(`
+    <circle cx="20" cy="24" r="8" fill="${c}"/>
+    <circle cx="44" cy="24" r="8" fill="${c}"/>
+    <ellipse cx="32" cy="40" rx="20" ry="14" fill="${c}"/>
+    <circle cx="20" cy="24" r="3.4" fill="#ffffff"/><circle cx="20" cy="24" r="1.6" fill="#26324a"/>
+    <circle cx="44" cy="24" r="3.4" fill="#ffffff"/><circle cx="44" cy="24" r="1.6" fill="#26324a"/>
+    <path d="M24 44 q8 5 16 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)},
+  {id:'panda', name:'پاندا', svg:c=>svgWrap(`
+    <circle cx="18" cy="20" r="8" fill="#26324a"/>
+    <circle cx="46" cy="20" r="8" fill="#26324a"/>
+    <circle cx="32" cy="36" r="20" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+    <ellipse cx="24" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <ellipse cx="40" cy="33" rx="4" ry="5" fill="#26324a"/>
+    <circle cx="32" cy="42" r="3" fill="#26324a"/>`)},
+  {id:'owl', name:'جغد', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="36" rx="18" ry="20" fill="${c}"/>
+    <circle cx="25" cy="30" r="6" fill="#fff"/><circle cx="25" cy="30" r="3" fill="#26324a"/>
+    <circle cx="39" cy="30" r="6" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#26324a"/>
+    <path d="M30 42 L32 46 L34 42 Z" fill="#ffb347"/>
+    <path d="M14 20 L22 24 L16 28 Z" fill="${c}"/>
+    <path d="M50 20 L42 24 L48 28 Z" fill="${c}"/>`)},
+  {id:'dog', name:'سگ', svg:c=>svgWrap(`
+    <ellipse cx="32" cy="38" rx="18" ry="17" fill="${c}"/>
+    <ellipse cx="14" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(20 14 32)"/>
+    <ellipse cx="50" cy="32" rx="6" ry="12" fill="${c}" transform="rotate(-20 50 32)"/>
+    <circle cx="26" cy="36" r="2.3" fill="#26324a"/>
+    <circle cx="38" cy="36" r="2.3" fill="#26324a"/>
+    <ellipse cx="32" cy="44" rx="4" ry="3" fill="#26324a"/>
+    <path d="M30 50 q2 2 4 0" stroke="#26324a" stroke-width="2" fill="none" stroke-linecap="round"/>`)}
+];
+
+/* اشکال هندسی */
+const SHAPES = [
+  {id:'circle', name:'دایره', svg:c=>svgWrap(`<circle cx="32" cy="32" r="24" fill="${c}"/>`)},
+  {id:'square', name:'مربع', svg:c=>svgWrap(`<rect x="10" y="10" width="44" height="44" rx="8" fill="${c}"/>`)},
+  {id:'triangle', name:'مثلث', svg:c=>svgWrap(`<path d="M32 8 L56 52 L8 52 Z" fill="${c}" stroke-linejoin="round"/>`)},
+  {id:'star', name:'ستاره', svg:c=>svgWrap(`<path d="M32 6 L40 24 L58 26 L44 38 L49 56 L32 46 L15 56 L20 38 L6 26 L24 24 Z" fill="${c}"/>`)},
+  {id:'heart', name:'قلب', svg:c=>svgWrap(`<path d="M32 54 C10 40 8 22 20 16 C27 13 32 20 32 20 C32 20 37 13 44 16 C56 22 54 40 32 54 Z" fill="${c}"/>`)},
+  {id:'diamond', name:'لوزی', svg:c=>
