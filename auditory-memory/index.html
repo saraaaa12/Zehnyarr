@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حافظه شنیداری | ذهن‌یار</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+ <section id="home">
+  <div class="logo">🧠 ذهن‌یار</div>
+  <h1>حافظه شنیداری</h1>
+  <p class="sub">خوب گوش کن، به خاطر بسپار، بعد تصویرها را پیدا کن!</p>
+  <h2>حالت بازی</h2>
+  <div class="modes">
+   <button class="mode" data-mode="unordered"><b>🎯 بدون ترتیب</b><span>همه تصویرهای صداهایی که شنیدی را انتخاب کن. ترتیب مهم نیست.</span></button>
+   <button class="mode" data-mode="ordered"><b>🔢 با ترتیب</b><span>تصویرها را دقیقاً به همان ترتیبی که صداها را شنیدی انتخاب کن.</span></button>
+  </div>
+  <p class="sub">مجموعه: 🐾 حیوانات</p>
+  <button class="btn" id="goStages">انتخاب مرحله ◀</button>
+  <button class="link" id="reset">پاک‌کردن پیشرفت این دستگاه</button>
+ </section>
+ <section id="stages" hidden>
+  <button class="link" data-go="home">▶ بازگشت</button>
+  <h2 id="stagesTitle"></h2>
+  <div id="stageGrid"></div>
+  <p class="sub">برای باز شدن مرحله بعد، در مرحله قبل حداقل ۲ ستاره بگیر.</p>
+ </section>
+ <section id="game" hidden>
+  <button class="link" id="back">▶ مراحل</button>
+  <h2 id="gTitle"></h2>
+  <div id="listen" class="panel">
+   <div id="speaker">🔊</div>
+   <div id="dots"></div>
+   <p id="hint">دکمه را بزن و فقط گوش کن. صداها یکی‌یکی پخش می‌شوند.</p>
+   <button class="btn" id="startBtn">شروع پخش صداها ▶</button>
+  </div>
+  <div id="answer" class="panel" hidden>
+   <p class="big">حالا نوبت توست! 🎉</p>
+   <p id="ansHint"></p>
+   <div id="slots"></div>
+   <div id="grid"></div>
+   <div class="row"><button class="btn b2" id="undo">↩ حذف آخرین انتخاب</button><button class="btn" id="submit">ثبت پاسخ ✔</button></div>
+  </div>
+  <div id="result" class="panel" hidden></div>
+ </section>
+</main>
+<script src="js/stages.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game-engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
