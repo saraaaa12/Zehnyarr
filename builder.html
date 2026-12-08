@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f5e9">
+<title>معمار کوچولو | ذهن‌یار</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:14px;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#f4f6e9,#e7f1e9);
+color:#385344;
+text-align:center;
+}
+
+.wrap{max-width:720px;margin:auto}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+
+a,.btn{
+border:0;
+border-radius:13px;
+padding:10px 14px;
+background:#e1eddf;
+color:#42634c;
+text-decoration:none;
+font:inherit;
+cursor:pointer;
+}
+
+h1{font-size:25px;margin:16px 0 8px}
+
+.panel{
+background:#fff;
+border:1px solid #e5eddf;
+border-radius:24px;
+padding:17px 12px;
+margin:15px 0;
+box-shadow:0 8px 25px #486b5012;
+}
+
+.muted{
+color:#7a8d7f;
+font-size:13px;
+line-height:1.9;
+}
+
+.progress{
+font-size:13px;
+color:#71877a;
+}
+
+.levelbar{
+height:8px;
+background:#edf2e9;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+
+#bar{
+height:100%;
+width:0;
+background:#83b58c;
+transition:.3s;
+}
+
+.section-title{
+font-weight:bold;
+font-size:14px;
+margin:13px 0 8px;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:5px;
+width:min(100%,340px);
+margin:10px auto;
+direction:ltr;
+}
+
+.cell{
+aspect-ratio:1;
+border-radius:9px;
+border:2px solid #e5ebdf;
+background:#f5f7f1;
+position:relative;
+}
+
+.cell.target{
+background:#e8f0df;
+border-color:#d6e4d0;
+}
+
+.cell.filled{
+background:var(--piece-color,#7eae87);
+border-color:var(--piece-color,#7eae87);
+}
+
+.cell.wrong{
+background:#f5d9ce;
+border-color:#e7b8a7;
+}
+
+.inventory{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin:12px auto;
+}
+
+.piece{
+border:2px solid #e3eadf;
+border-radius:15px;
+background:#fbfcf8;
+padding:8px;
+min-width:90px;
+cursor:pointer;
+}
+
+.piece.selected{
+border-color:#6caa7c;
+background:#eff7ed;
+box-shadow:0 0 0 2px #b9d9bb;
+}
+
+.piece.used{
+opacity:.35;
+pointer-events:none;
+}
+
+.piece-name{
+font-size:11px;
+color:#718477;
+margin-bottom:5px;
+}
+
+.mini{
+display:grid;
+gap:3px;
+justify-content:center;
+direction:ltr;
+}
+
+.mini-cell{
+width:19px;
+height:19px;
+border-radius:4px;
+background:#e8eee3;
+}
+
+.mini-cell.on{background:var(--piece-color,#7eae87)}
+
+.controls{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:8px;
+margin:12px 0;
+}
+
+.btn.primary{
+background:#719d7a;
+color:white;
+}
+
+.btn:disabled{
+opacity:.4;
+cursor:default;
+}
+
+#message{
+min-height:30px;
+font-size:14px;
+font-weight:bold;
+line-height:1.8;
+margin:10px 0;
+}
+
+.legend{
+font-size:12px;
+color:#829184;
+line-height:1.8;
+}
+
+@media(max-width:380px){
+body{padding:9px}
+.panel{padding:13px 8px}
+.board{gap:3px}
+.cell{border-radius:6px}
+.piece{min-width:76px;padding:6px}
+.mini-cell{width:16px;height:16px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<div class="top">
+<a href="index.html">⌂ منوی بازی‌ها</a>
+<span class="progress" id="levelText">مرحله ۱ از ۱۲</span>
+</div>
+
+<h1>🏰 معمار کوچولو</h1>
+<p class="muted">
+قطعات را انتخاب کن، بچرخان و در جای مناسب قرار بده
+تا شکل پنهان کامل شود.
+</p>
+
+<div class="levelbar"><div id="bar"></div></div>
+
+<section class="panel">
+
+<div class="section-title">🧩 قطعات سازه</div>
+<div class="inventory" id="inventory"></div>
+
+<div class="controls">
+<button class="btn" id="rotate">⟳ چرخاندن قطعه</button>
+<button class="btn" id="undo">↶ برگشت حرکت</button>
+<button class="btn" id="reset">شروع دوباره</button>
+</div>
+
+<div class="section-title">🏗️ محل ساخت سازه</div>
+<div class="board" id="board"></div>
+
+<p class="legend">
+۱. ابتدا یک قطعه را انتخاب کن.<br>
+۲. اگر لازم است آن را بچرخان.<br>
+۳. روی خانه‌ای بزن که گوشه بالای سمت چپ قطعه باید آنجا قرار بگیرد.
+</p>
+
+<p id="message">اولین قطعه را انتخاب کن.</p>
+
+<button class="btn primary" id="next" hidden>مرحله بعد ←</button>
+
+</section>
+
+</main>
+
+<script>
+
+/* شکل قطعات با مختصات خانه‌ها تعریف شده‌اند */
+
+const SHAPES={
+
+domino:[[0,0],[1,0]],
+
+line3:[[0,0],[1,0],[2,0]],
+
+L3:[[0,0],[0,1],[1,1]],
+
+square:[[0,0],[1,0],[0,1],[1,1]],
+
+T:[[0,0],[1,0],[2,0],[1,1]],
+
+L4:[[0,0],[0,1],[0,2],[1,2]],
+
+Z:[[0,0],[1,0],[1,1],[2,1]],
+
+S:[[1,0],[2,0],[0,1],[1,1]],
+
+corner:[[0,0],[1,0],[0,1],[0,2]],
+
+cross:[[1,0],[0,1],[1,1],[2,1],[1,2]]
+
+};
+
+/*
+هر قطعه در موقعیت جواب قرار گرفته است.
+از کنار هم قرار گرفتن قطعات، سایه هدف ساخته می‌شود.
+*/
+
+const LEVELS=[
+
+[
+{shape:"domino",x:0,y:0},
+{shape:"domino",x:2,y:0},
+{shape:"L3",x:0,y:1},
+{shape:"line3",x:2,y:1}
+],
+
+[
+{shape:"square",x:0,y:0},
+{shape:"L3",x:2,y:0},
+{shape:"line3",x:0,y:2},
+{shape:"domino",x:3,y:2}
+],
+
+[
+{shape:"T",x:0,y:0},
+{shape:"square",x:3,y:0},
+{shape:"L3",x:0,y:2},
+{shape:"line3",x:2,y:2}
+],
+
+[
+{shape:"L4",x:0,y:0},
+{shape:"square",x:2,y:0},
+{shape:"Z",x:0,y:3},
+{shape:"domino",x:3,y:3}
+],
+
+[
+{shape:"T",x:0,y:0},
+{shape:"Z",x:2,y:0},
+{shape:"L4",x:0,y:2},
+{shape:"square",x:3,y:2}
+],
+
+[
+{shape:"cross",x:0,y:0},
+{shape:"L3",x:3,y:0},
+{shape:"square",x:0,y:3},
+{shape:"domino",x:3,y:3}
+],
+
+[
+{shape:"S",x:0,y:0},
+{shape:"L4",x:2,y:0},
+{shape:"T",x:0,y:2},
+{shape:"square",x:3,y:2}
+],
+
+[
+{shape:"cross",x:0,y:0},
+{shape:"Z",x:3,y:0},
+{shape:"L4",x:0,y:2},
+{shape:"line3",x:3,y:2}
+],
+
+[
+{shape:"T",x:0,y:0},
+{shape:"S",x:2,y:0},
+{shape:"corner",x:0,y:2},
+{shape:"square",x:3,y:2}
+],
+
+[
+{shape:"cross",x:0,y:0},
+{shape:"L4",x:3,y:0},
+{shape:"Z",x:0,y:2},
+{shape:"T",x:2,y:2}
+],
+
+[
+{shape:"corner",x:0,y:0},
+{shape:"cross",x:2,y:0},
+{shape:"S",x:0,y:2},
+{shape:"L4",x:2,y:2}
+],
+
+[
+{shape:"cross",x:0,y:0},
+{shape:"corner",x:3,y:0},
+{shape:"Z",x:0,y:2},
+{shape:"T",x:2,y:2}
+]
+
+];
+
+const COLORS=[
+"#79aa85","#e8ad68","#83a9c1","#bd91b6"
+];
+
+let level=0;
+let pieces=[];
+let selected=-1;
+let placed=[];
+let history=[];
+
+const board=document.getElementById("board");
+const inventory=document.getElementById("inventory");
+const message=document.getElementById("message");
+
+function rotateShape(shape){
+const maxY=Math.max(...shape.map(p=>p[1]));
+return normalize(shape.map(([x,y])=>[maxY-y,x]));
+}
+
+function normalize(shape){
+const minX=Math.min(...shape.map(p=>p[0]));
+const minY=Math.min(...shape.map(p=>p[1]));
+return shape.map(([x,y])=>[x-minX,y-minY]);
+}
+
+function dimensions(shape){
+return {
+w:Math.max(...shape.map(p=>p[0]))+1,
+h:Math.max(...shape.map(p=>p[1]))+1
+};
+}
+
+function makePieces(){
+
+pieces=LEVELS[level].map((item,index)=>({
+shape:SHAPES[item.shape].map(p=>[...p]),
+name:item.shape,
+color:COLORS[index%COLORS.length],
+used:false,
+x:item.x,
+y:item.y
+}));
+
+placed=[];
+history=[];
+selected=-1;
+
+}
+
+function targetCells(){
+let cells=new Set();
+
+LEVELS[level].forEach(item=>{
+SHAPES[item.shape].forEach(([x,y])=>{
+cells.add((item.x+x)+","+(item.y+y));
+});
+});
+
+return cells;
+}
+
+function drawBoard(){
+
+board.innerHTML="";
+const targets=targetCells();
+
+for(let y=0;y<5;y++){
+for(let x=0;x<5;x++){
+
+let cell=document.createElement("div");
+cell.className="cell";
+
+const key=x+","+y;
+
+if(targets.has(key)){
+cell.classList.add("target");
+}
+
+let found=placed.find(p=>
+p.cells.some(c=>c.x===x&&c.y===y)
+);
+
+if(found){
+cell.classList.add("filled");
+cell.style.setProperty("--piece-color",found.color);
+}
+
+cell.onclick=()=>placeAt(x,y);
+
+board.appendChild(cell);
+
+}
+}
+
+}
+
+function drawInventory(){
+
+inventory.innerHTML="";
+
+pieces.forEach((piece,index)=>{
+
+let box=document.createElement("button");
+box.className="piece";
+
+if(piece.used)box.classList.add("used");
+if(index===selected)box.classList.add("selected");
+
+let size=dimensions(piece.shape);
+
+let mini=document.createElement("div");
+mini.className="mini";
+mini.style.gridTemplateColumns=`repeat(${size.w},19px)`;
+
+for(let y=0;y<size.h;y++){
+for(let x=0;x<size.w;x++){
+
+let c=document.createElement("div");
+c.className="mini-cell";
+
+if(piece.shape.some(p=>p[0]===x&&p[1]===y)){
+c.classList.add("on");
+c.style.setProperty("--piece-color",piece.color);
+}
+
+mini.appendChild(c);
+
+}
+}
+
+let name=document.createElement("div");
+name.className="piece-name";
+name.textContent=piece.used?"قرار گرفت":"قطعه "+(index+1);
+
+box.appendChild(name);
+box.appendChild(mini);
+
+box.onclick=()=>{
+if(piece.used)return;
+selected=index;
+message.textContent="حالا خانه شروع قطعه را روی صفحه انتخاب کن.";
+drawInventory();
+};
+
+inventory.appendChild(box);
+
+});
+
+}
+
+function placeAt(x,y){
+
+if(selected<0){
+message.textContent="اول یک قطعه از قسمت بالا انتخاب کن.";
+return;
+}
+
+let piece=pieces[selected];
+
+let cells=piece.shape.map(([dx,dy])=>({
+x:x+dx,
+y:y+dy
+}));
+
+const targets=targetCells();
+
+let valid=cells.every(c=>
+c.x>=0&&c.x<5&&c.y>=0&&c.y<5&&
+targets.has(c.x+","+c.y)
+);
+
+let occupied=new Set();
+
+placed.forEach(p=>{
+p.cells.forEach(c=>occupied.add(c.x+","+c.y));
+});
+
+let overlap=cells.some(c=>occupied.has(c.x+","+c.y));
+
+if(!valid||overlap){
+message.textContent="این قطعه در این جایگاه قرار نمی‌گیرد. جای دیگری را امتحان کن.";
+return;
+}
+
+history.push({
+pieceIndex:selected,
+cells:cells.map(c=>({...c})),
+color:piece.color
+});
+
+placed.push({
+pieceIndex:selected,
+cells:cells,
+color:piece.color
+});
+
+piece.used=true;
+selected=-1;
+
+drawBoard();
+drawInventory();
+
+if(placed.length===pieces.length){
+finishCheck();
+}else{
+message.textContent="قطعه در جای خودش قرار گرفت! قطعه بعدی را انتخاب کن.";
+}
+
+}
+
+function finishCheck(){
+
+let total=targetCells().size;
+let filled=placed.reduce((sum,p)=>sum+p.cells.length,0);
+
+if(filled===total){
+
+message.textContent="🎉 آفرین! سازه را کامل کردی.";
+
+document.getElementById("next").hidden=false;
+document.getElementById("next").textContent=
+level===LEVELS.length-1?"پایان بازی":"مرحله بعد ←";
+
+}else{
+
+message.textContent="هنوز بخشی از شکل کامل نشده است.";
+}
+
+}
+
+document.getElementById("rotate").onclick=()=>{
+
+if(selected<0){
+message.textContent="اول یک قطعه را انتخاب کن.";
+return;
+}
+
+pieces[selected].shape=rotateShape(pieces[selected].shape);
+
+drawInventory();
+message.textContent="قطعه چرخانده شد. حالا جای مناسبش را پیدا کن.";
+
+};
+
+document.getElementById("undo").onclick=()=>{
+
+if(history.length===0){
+message.textContent="حرکتی برای برگشت وجود ندارد.";
+return;
+}
+
+let last=history.pop();
+
+placed.pop();
+
+pieces[last.pieceIndex].used=false;
+selected=last.pieceIndex;
+
+drawBoard();
+drawInventory();
+
+document.getElementById("next").hidden=true;
+
+message.textContent="آخرین حرکت برگشت داده شد.";
+
+};
+
+document.getElementById("reset").onclick=()=>{
+startLevel();
+};
+
+function startLevel(){
+
+makePieces();
+
+document.getElementById("levelText").textContent=
+`مرحله ${level+1} از ${LEVELS.length}`;
+
+document.getElementById("bar").style.width=
+((level)/LEVELS.length*100)+"%";
+
+document.getElementById("next").hidden=true;
+
+message.textContent="یک قطعه انتخاب کن و آن را در جای مناسب قرار بده.";
+
+drawBoard();
+drawInventory();
+
+}
+
+document.getElementById("next").onclick=()=>{
+
+if(level<LEVELS.length-1){
+level++;
+startLevel();
+}else{
+
+document.querySelector(".panel").innerHTML=`
+<h1>🏆 معمار ماهر!</h1>
+<p class="muted">
+تو تمام ۱۲ پازل را حل کردی.
+آفرین به دقت و قدرت تجسم فضایی تو!
+</p>
+<a class="btn primary" href="index.html">بازگشت به منو</a>
+<button class="btn" onclick="location.reload()">بازی دوباره</button>
+`;
+
+}
+
+};
+
+startLevel();
+
+</script>
+</body>
+</html>
