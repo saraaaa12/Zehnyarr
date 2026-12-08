@@ -1,3 +1,101 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a2b5f">
+<title>قصه‌های مادربزرگ | ذهن‌یار</title>
+<style>
+/* فونت: اگر فایل fonts/Vazirmatn.woff2 را کنار بازی بگذارید استفاده می‌شود، وگرنه Tahoma */
+@font-face{font-family:Vazirmatn;src:local('Vazirmatn'),url('fonts/Vazirmatn.woff2') format('woff2');font-display:swap}
+:root{--ink:#3b2d5c;--muted:#65597f;--paper:#fffaf1;--amber:#ffb83d;--amber-d:#d98b12;--rose:#ff7aa2;--violet:#6a49c8;--lav:#efe7ff;--line:#e8dcf8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;background-color:#2a2b5f;
+ background-image:radial-gradient(#ffffffaa 1px,transparent 1.6px),radial-gradient(#ffe6a8bb 1.4px,transparent 2px),linear-gradient(180deg,#25275a 0%,#4a3f8c 55%,#86569f 100%);
+ background-size:110px 110px,170px 170px,100% 100%;background-position:0 0,55px 70px,0 0;background-attachment:fixed}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.page{width:min(760px,100%);margin:auto;padding:18px 16px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.brand-icon{width:42px;height:42px;border-radius:15px;background:#ffffff26;display:grid;place-items:center;font-size:24px}
+.brand small{display:block;color:#ffffffc4;font-size:12px;font-weight:500}
+.round-label{background:#ffffff26;color:#fff;padding:7px 14px;border-radius:30px;font-size:13px;font-weight:700}
+.panel{background:var(--paper);border-radius:32px;padding:26px;box-shadow:0 22px 50px rgba(10,6,45,.45)}
+.screen{display:none;animation:appear .4s ease}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,p{margin-top:0}h1{font-size:clamp(26px,5.5vw,36px);line-height:1.6;margin-bottom:8px}h2{font-size:23px;margin-bottom:8px}
+.subtitle{color:var(--muted);line-height:2;font-size:15px}.center{text-align:center}
+.eyebrow{display:inline-block;background:var(--lav);color:var(--violet);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:12px}
+.primary-btn{background:var(--amber);color:#4a2a00;border-radius:18px;padding:13px 28px;font-weight:900;box-shadow:0 5px 0 var(--amber-d);transition:.15s}
+.primary-btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.primary-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--amber-d)}
+.primary-btn:disabled{background:#e3dcef;color:#8a7fa3;box-shadow:0 5px 0 #cfc6e0;cursor:not-allowed}
+.secondary-btn{background:var(--lav);color:var(--violet);border-radius:16px;padding:11px 18px;font-weight:800}
+.button-row,.tools-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.scene{width:100%;max-width:520px;margin:14px auto 20px;overflow:hidden;border-radius:26px;box-shadow:0 10px 26px rgba(40,20,90,.28)}
+.scene svg{display:block;width:100%;height:auto}
+.glow{animation:glow 4s ease-in-out infinite}.steam{animation:steam 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.65}}@keyframes steam{50%{opacity:.25;transform:translateY(-4px)}}
+.story-status{background:var(--lav);border:1px solid var(--line);color:#4f3a86;padding:12px 14px;border-radius:16px;font-size:14px;text-align:center;margin:15px 0;line-height:1.8}
+.audio-btn{background:var(--rose);color:#fff;padding:12px 24px;border-radius:18px;font-weight:900;box-shadow:0 5px 0 #d65a82}.audio-btn:disabled{opacity:.55}
+.progress-track{height:10px;background:#eadff8;border-radius:20px;overflow:hidden;margin:17px 0 8px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--rose))}
+.progress-caption{text-align:center;font-size:13px;color:var(--muted)}
+.error-message{display:none;margin-top:13px;padding:12px;background:#ffe9ee;color:#a1304e;border-radius:14px;font-size:14px;line-height:1.9;text-align:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 18px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 15px;color:var(--ink);font-weight:800}
+.chip.on{border-color:var(--rose);background:#fff0f5}.chip:disabled{opacity:.5}
+.section-head{text-align:center;margin-bottom:18px}
+.instruction{background:#fff3d6;color:#7a5200;padding:12px;border-radius:16px;text-align:center;font-size:14px;margin-bottom:18px}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.event-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 10px;min-height:130px;color:var(--ink);text-align:center;transition:.2s;box-shadow:0 4px 0 #eadff8}
+.event-card:hover:not(:disabled){transform:translateY(-3px);border-color:var(--rose)}
+.event-card:disabled{opacity:.4;filter:grayscale(.5);cursor:not-allowed;box-shadow:none}
+.event-emoji{width:72px;height:72px;margin:0 auto 6px;display:grid;place-items:center;border-radius:24px;font-size:40px;background:#ffe8b8}
+.event-card:nth-child(4n+2) .event-emoji{background:#d6f2e8}.event-card:nth-child(4n+3) .event-emoji{background:#ffdbe5}.event-card:nth-child(4n+4) .event-emoji{background:#dfe5ff}
+.event-text{font-size:14px;font-weight:700;line-height:1.8}.notext .event-text{display:none}
+.slots-title{margin:24px 0 12px;font-weight:800;font-size:15px;text-align:center}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+.slot{min-height:92px;background:#faf6ff;border:2px dashed #d5c4f0;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;color:var(--muted)}
+.slot.filled{border-style:solid;border-color:var(--violet);background:var(--lav);color:var(--ink);font-weight:700}
+.slot-number{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e3d8f7;color:#5a3fa0;font-size:12px;font-weight:800}
+.slot-emoji{font-size:28px}
+.small-btn{padding:9px 14px;border-radius:13px;background:var(--lav);color:var(--violet);font-size:13px;font-weight:800}
+.submit-wrap{text-align:center;margin-top:20px}
+.result-icon{width:104px;height:104px;border-radius:36px;display:grid;place-items:center;font-size:56px;background:#ffeab8;margin:10px auto 18px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
+.stat{background:#f6f0ff;border-radius:18px;padding:12px 5px}.stat strong{display:block;font-size:21px;color:var(--violet)}.stat span{color:var(--muted);font-size:12px}
+.result-list{display:flex;flex-direction:column;gap:8px;margin-top:18px;text-align:right}
+.result-item{display:flex;align-items:center;gap:10px;background:#f6f0ff;border-radius:14px;padding:10px;font-size:14px;line-height:1.8}
+.result-item.correct{background:#dcf5e8}.result-item.wrong{background:#ffe6ec}.mini-emoji{font-size:24px}
+.footer-note{text-align:center;color:#ffffffb8;font-size:12px;margin-top:18px}
+@media(max-width:430px){.panel{padding:18px 13px}.slots{gap:5px}.result-stats{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4aa3"/><stop offset="1" stop-color="#8b63ad"/></linearGradient>
+ <radialGradient id="glowG"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+</defs>
+<symbol id="gm" viewBox="0 0 500 340">
+ <rect width="500" height="340" fill="url(#wallG)"/>
+ <g fill="#fff" opacity=".75"><circle cx="215" cy="40" r="2"/><circle cx="300" cy="28" r="1.6"/><circle cx="350" cy="64" r="2"/><circle cx="470" cy="46" r="1.8"/><circle cx="190" cy="74" r="1.4"/></g>
+ <!-- پنجره و پرده -->
+ <path d="M38 190V108A58 58 0 0 1 154 108V190Z" fill="#1d2257"/>
+ <circle cx="70" cy="98" r="19" fill="#ffe9a8"/><circle cx="78" cy="92" r="17" fill="#1d2257"/>
+ <g fill="#fff"><circle cx="126" cy="82" r="2"/><circle cx="128" cy="160" r="2"/><circle cx="62" cy="160" r="1.6"/><circle cx="118" cy="112" r="1.5"/></g>
+ <path d="M38 190V108A58 58 0 0 1 154 108V190ZM96 52V190M38 135H154" fill="none" stroke="#f4d9a2" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="30" y="188" width="132" height="10" rx="5" fill="#f4d9a2"/>
+ <path d="M20 32C62 46 54 120 40 196H20Z" fill="#ff8fab"/><path d="M172 32C130 46 138 120 152 196H172Z" fill="#ff8fab"/><rect x="12" y="26" width="168" height="7" rx="3.5" fill="#f4d9a2"/>
+ <circle class="glow" cx="440" cy="125" r="115" fill="url(#glowG)"/>
+ <!-- کف و فرش -->
+ <rect y="262" width="500" height="78" fill="#7b4f3d"/><path d="M0 286H500M0 314H500" stroke="#6a4132" stroke-width="3"/>
+ <ellipse cx="250" cy="306" rx="215" ry="30" fill="#e895a9"/><ellipse cx="250" cy="306" rx="178" ry="23" fill="#f6c3cf"/>
+ <ellipse cx="250" cy="306" rx="140" ry="17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
  <!-- آباژور -->
  <rect x="437" y="130" width="6" height="140" fill="#5a3b2b"/><ellipse cx="440" cy="272" rx="24" ry="7" fill="#5a3b2b"/>
  <path d="M413 132H467L453 86H427Z" fill="#ffcf5a"/><ellipse cx="440" cy="132" rx="27" ry="5" fill="#fff3c4"/>
@@ -26,3 +124,275 @@
  <circle cx="226" cy="246" r="9" fill="#f1bf98"/><circle cx="274" cy="246" r="9" fill="#f1bf98"/>
  <!-- روسری -->
  <path d="M196 130C178 28 322 28 304 130C312 150 326 172 308 192C290 204 270 198 250 198C230 198 210 204 192 192C174 172 188 150 196 130Z" fill="#f4e9ff" stroke="#cdb4ee" stroke-width="2"/>
+ <g fill="#9d6fe0" opacity=".75"><circle cx="210" cy="100" r="3.5"/><circle cx="200" cy="138" r="3.5"/><circle cx="216" cy="172" r="3.5"/><circle cx="290" cy="100" r="3.5"/><circle cx="300" cy="138" r="3.5"/><circle cx="284" cy="172" r="3.5"/><circle cx="236" cy="68" r="3.5"/><circle cx="264" cy="68" r="3.5"/><circle cx="250" cy="58" r="3.5"/><circle cx="236" cy="190" r="3"/><circle cx="264" cy="190" r="3"/><circle cx="204" cy="186" r="3"/><circle cx="296" cy="186" r="3"/></g>
+ <!-- صورت -->
+ <ellipse cx="250" cy="128" rx="38" ry="42" fill="#f6cba6"/>
+ <path d="M213 108C226 90 274 90 287 108C272 100 228 100 213 108Z" fill="#f4e9ff" stroke="#cdb4ee" stroke-width="1.5"/>
+ <circle cx="224" cy="146" r="7" fill="#ff8f9d" opacity=".5"/><circle cx="276" cy="146" r="7" fill="#ff8f9d" opacity=".5"/>
+ <path d="M226 113Q236 108 246 113M254 113Q264 108 274 113" stroke="#b5adb8" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="236" cy="129" r="3.6" fill="#3b2a24"/><circle cx="264" cy="129" r="3.6" fill="#3b2a24"/><circle cx="237.2" cy="127.8" r="1.1" fill="#fff"/><circle cx="265.2" cy="127.8" r="1.1" fill="#fff"/>
+ <g fill="#fff" fill-opacity=".25" stroke="#8a5a3a" stroke-width="3"><circle cx="236" cy="129" r="12"/><circle cx="264" cy="129" r="12"/></g>
+ <path d="M248 127Q250 125 252 127M224 127L214 123M276 127L286 123" stroke="#8a5a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M250 134Q245 144 252 145" stroke="#d4936f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M238 151Q250 163 262 151" stroke="#c4574f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</symbol></svg>
+
+<div class="page">
+ <header class="topbar">
+  <div class="brand"><div class="brand-icon">🧠</div><div>ذهن‌یار<small>بازی‌های تقویت مهارت‌های شناختی</small></div></div>
+  <div class="round-label">قصه‌های مادربزرگ 📖</div>
+ </header>
+
+ <main class="panel">
+  <section id="introScreen" class="screen active center">
+   <span class="eyebrow">🌷 یک قصه‌ی شنیدنی</span>
+   <h1>قصه‌های مادربزرگ</h1>
+   <p class="subtitle">مادربزرگ برایت یک قصه تعریف می‌کند. خوب گوش کن و بعد اتفاق‌های قصه را به ترتیب بچین!</p>
+   <div class="scene"><svg viewBox="0 0 500 340" role="img" aria-label="مادربزرگ در اتاق قصه‌گویی"><use href="#gm"/></svg></div>
+   <p class="subtitle">قصه را انتخاب کن:</p>
+   <div class="chips" id="picker"></div>
+   <button class="primary-btn" id="startBtn">شروع قصه 🎧</button>
+  </section>
+
+  <section id="storyScreen" class="screen">
+   <div class="section-head"><span class="eyebrow">🎧 مرحله اول</span><h2>به قصه خوب گوش کن</h2><p class="subtitle" id="storyTitle"></p></div>
+   <div class="scene"><svg viewBox="0 0 500 340" role="img" aria-label="مادربزرگ در حال قصه‌گویی"><use href="#gm"/></svg></div>
+   <div class="story-status" id="storyStatus" role="status" aria-live="polite">برای شنیدن قصه، دکمه پخش را بزن.</div>
+   <div class="button-row" style="margin-top:0"><button class="audio-btn" id="playPauseBtn">▶ پخش قصه</button></div>
+   <div class="progress-track"><div class="progress-fill" id="audioProgress"></div></div>
+   <div class="progress-caption" id="audioTime">۰:۰۰</div>
+   <div class="error-message" id="audioHelp">
+    فایل صوتی این قصه پیدا نشد یا قابل پخش نیست. مسیر و نام فایل را بررسی کن.
+    <div class="button-row"><button class="secondary-btn" id="retryAudioBtn">تلاش دوباره</button></div>
+   </div>
+  </section>
+
+  <section id="cardsScreen" class="screen">
+   <div class="section-head"><span class="eyebrow">🧩 مرحله دوم</span><h2>اتفاق‌های قصه را مرتب کن</h2>
+    <p class="subtitle">اتفاق‌ها را به ترتیبی که در قصه شنیدی انتخاب کن. ممکن است یک کارت اصلاً در قصه نبوده باشد!</p></div>
+   <div class="instruction" id="instruction"></div>
+   <div class="cards-grid" id="cardsGrid"></div>
+   <div class="slots-title">ترتیبی که به خاطر سپردی (برای برداشتن، روی هر جایگاه بزن)</div>
+   <div class="slots" id="answerSlots"></div>
+   <div class="tools-row">
+    <button class="small-btn" id="undoBtn">↩ حذف انتخاب آخر</button>
+    <button class="small-btn" id="resetBtn">⟳ پاک کردن پاسخ</button>
+    <button class="small-btn" id="replayBtn">🎧 شنیدن دوباره قصه</button>
+    <button class="small-btn" id="textBtn" aria-pressed="true">🔤 متن کارت‌ها</button>
+   </div>
+   <div class="submit-wrap"><button class="primary-btn" id="submitBtn" disabled>ثبت پاسخ نهایی</button></div>
+  </section>
+
+  <section id="resultScreen" class="screen center">
+   <span class="eyebrow">🌟 نتیجه بازی</span>
+   <div class="result-icon" id="resultIcon">🎉</div>
+   <h2 id="resultTitle"></h2><p class="subtitle" id="resultMessage"></p>
+   <div class="result-stats">
+    <div class="stat"><strong id="scoreValue"></strong><span>جای درست</span></div>
+    <div class="stat"><strong id="replayValue"></strong><span>تعداد بازپخش</span></div>
+    <div class="stat"><strong id="timeValue"></strong><span>زمان پاسخ (ثانیه)</span></div>
+   </div>
+   <div class="result-list" id="resultList"></div>
+   <div class="button-row">
+    <button class="primary-btn" id="againBtn">دوباره همین قصه 🌷</button>
+    <button class="secondary-btn" id="nextBtn">قصه بعدی ◀</button>
+    <button class="secondary-btn" id="homeBtn">انتخاب قصه</button>
+   </div>
+  </section>
+ </main>
+ <p class="footer-note">ذهن‌یار | یادگیری با بازی و تجربه 🌱</p>
+</div>
+<audio id="storyAudio" preload="auto"></audio>
+
+<script>
+/* ---------- داده‌ی قصه‌ها ----------
+   events: اتفاق‌های قصه به ترتیب درست
+   decoys: کارت‌های انحرافی که در قصه نبودند (اختیاری)
+   script: متن قصه برای ضبط صدا (فایل را در مسیر audio بگذارید)
+   قصه‌ی گنجشک: چون متن فایل صوتی اصلی را نمی‌دانم کارت انحرافی ندارد؛
+   پس از بررسی صدا می‌توانید به decoys آن کارت اضافه کنید. */
+const STORIES = [
+ { id:'sparrow', title:'گنجشک کوچولو', emoji:'🐦', audio:'assets/audio/grandma-sparrow-story.mp3',
+   events:[{e:'🪺',t:'گنجشک کوچولو از لانه بیرون آمد.'},{e:'🌾',t:'یک دانه پیدا کرد.'},{e:'🐦',t:'دانه را برداشت و به سمت لانه پرواز کرد.'},{e:'🐣',t:'دانه را به جوجه‌اش داد.'}],
+   decoys:[] },
+ { id:'rabbit', title:'خرگوش و هویج', emoji:'🐰', audio:'assets/audio/grandma-rabbit-story.mp3',
+   script:'صبح شد و خرگوش کوچولو از خواب بیدار شد. توی باغ یک هویج پیدا کرد. هویج را از زمین بیرون کشید. با هویج به خانه برگشت و آن را با مادرش خورد.',
+   events:[{e:'🌅',t:'خرگوش از خواب بیدار شد.'},{e:'🥕',t:'توی باغ یک هویج پیدا کرد.'},{e:'💪',t:'هویج را از زمین بیرون کشید.'},{e:'🏡',t:'با هویج به خانه برگشت.'}],
+   decoys:[{e:'🌧️',t:'باران شروع به باریدن کرد.'},{e:'🦊',t:'روباه دنبال خرگوش دوید.'}] },
+ { id:'fish', title:'ماهی و صدف', emoji:'🐟', audio:'assets/audio/grandma-fish-story.mp3',
+   script:'ماهی کوچولو صبح از خانه‌اش بیرون آمد. یک صدف رنگی پیدا کرد. بعد با هشت‌پا دوست شد. آن‌ها با هم حباب درست کردند.',
+   events:[{e:'🪸',t:'ماهی از خانه‌اش بیرون آمد.'},{e:'🐚',t:'یک صدف رنگی پیدا کرد.'},{e:'🐙',t:'با هشت‌پا دوست شد.'},{e:'🫧',t:'با هم حباب درست کردند.'}],
+   decoys:[{e:'🦈',t:'کوسه دنبال آن‌ها آمد.'},{e:'🎣',t:'ماهیگیر قلاب انداخت.'}] }
+];
+STORIES.forEach(s => s.events.forEach((ev,i) => ev.order = i+1));  /* جواب درست از روی order، نه ترتیب آرایه */
+
+const $ = id => document.getElementById(id);
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const KEY = 'mindyar.stories.v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } };
+const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} };
+const audio = $('storyAudio');
+const screens = { intro:$('introScreen'), story:$('storyScreen'), cards:$('cardsScreen'), result:$('resultScreen') };
+const showScreen = n => Object.entries(screens).forEach(([k,v]) => v.classList.toggle('active', k === n));
+
+let S = STORIES[0], picked = [], cards = [], prepared = false;
+let replays = 0, fixes = 0, t0 = 0, locked = false, endTimer = 0, seconds = 0;
+
+/* ---------- انتخاب قصه ---------- */
+function renderPicker() {
+  const d = load(), box = $('picker'); box.innerHTML = '';
+  STORIES.forEach(s => {
+    const b = document.createElement('button');
+    const st = (d[s.id] || {}).stars || 0;
+    b.type = 'button'; b.className = 'chip' + (s === S ? ' on' : ''); b.disabled = s.ok === false;
+    b.textContent = `${s.emoji} ${s.title} ` + (s.ok === false ? '(فایل صوتی ندارد)' : '⭐'.repeat(st));
+    b.onclick = () => { S = s; renderPicker(); };
+    box.appendChild(b);
+  });
+}
+STORIES.forEach(s => {  /* قصه‌ای که فایل صوتی ندارد قابل انتخاب نیست */
+  const a = new Audio(); a.preload = 'metadata';
+  a.onloadedmetadata = () => { s.ok = true; renderPicker(); };
+  a.onerror = () => { s.ok = false; renderPicker(); };
+  a.src = s.audio;
+});
+
+/* ---------- شروع و پخش ---------- */
+function begin() {
+  picked = []; prepared = false; replays = 0; fixes = 0; t0 = 0; locked = false;
+  $('storyTitle').textContent = S.emoji + ' ' + S.title;
+  showScreen('story'); playStory();
+}
+function showHelp(msg) { $('storyStatus').textContent = msg || 'پخش قصه انجام نشد.'; $('audioHelp').style.display = 'block'; $('playPauseBtn').disabled = false; $('playPauseBtn').textContent = '▶ پخش قصه'; }
+
+async function playStory() {
+  clearTimeout(endTimer);
+  $('audioHelp').style.display = 'none'; $('audioProgress').style.width = '0%'; $('audioTime').textContent = fa('0:00');
+  $('storyStatus').textContent = 'قصه در حال آماده شدن است...';
+  $('playPauseBtn').disabled = true; $('playPauseBtn').textContent = 'در حال بارگذاری...';
+  if (!audio.src.endsWith(S.audio)) audio.src = S.audio;
+  audio.pause(); audio.currentTime = 0;
+  try { await audio.play(); } catch (e) { showHelp(); }
+}
+$('playPauseBtn').onclick = async () => {
+  if (audio.paused) { if (audio.ended) return playStory(); try { await audio.play(); } catch (e) { showHelp(); } }
+  else audio.pause();
+};
+$('retryAudioBtn').onclick = () => { audio.load(); playStory(); };
+
+/* وضعیت دکمه همیشه از رویدادهای واقعی صدا می‌آید (تماس تلفنی، تغییر تب و ...) */
+audio.addEventListener('playing', () => { $('playPauseBtn').disabled = false; $('playPauseBtn').textContent = '⏸ توقف موقت'; $('storyStatus').textContent = 'به قصه مادربزرگ با دقت گوش کن...'; });
+audio.addEventListener('pause', () => { if (!audio.ended && $('storyScreen').classList.contains('active')) { $('playPauseBtn').textContent = '▶ ادامه قصه'; $('storyStatus').textContent = 'قصه موقتاً متوقف شده است.'; } });
+audio.addEventListener('waiting', () => { $('storyStatus').textContent = 'در حال بارگذاری قصه...'; });
+audio.addEventListener('error', () => showHelp('در بارگذاری فایل صوتی مشکلی پیش آمد.'));
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration && isFinite(audio.duration)) {
+    $('audioProgress').style.width = (audio.currentTime / audio.duration * 100) + '%';
+    $('audioTime').textContent = fa(Math.floor(audio.currentTime / 60) + ':' + String(Math.floor(audio.currentTime % 60)).padStart(2, '0'));
+  }
+});
+audio.addEventListener('ended', () => {
+  $('audioProgress').style.width = '100%'; $('playPauseBtn').textContent = '✓ قصه تمام شد'; $('playPauseBtn').disabled = true;
+  $('storyStatus').textContent = 'قصه تمام شد! حالا اتفاق‌های آن را به ترتیب بچین.';
+  clearTimeout(endTimer);
+  endTimer = setTimeout(() => { if (!prepared) prepare(); showScreen('cards'); sync(); }, 900);  /* پاسخ‌ها فقط بار اول ساخته می‌شوند */
+});
+
+/* ---------- کارت‌ها ---------- */
+const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+function prepare() {
+  prepared = true; picked = []; fixes = 0; locked = false; t0 = Date.now();
+  const all = [...S.events, ...S.decoys];
+  do { cards = shuffle(all); } while (!S.decoys.length && cards.every((c, i) => c === S.events[i]));  /* ترتیب درست نباید خودبه‌خود چیده شود */
+  $('instruction').textContent = S.decoys.length
+    ? `${fa(S.events.length)} اتفاق از کارت‌ها را انتخاب کن و به ترتیب بچین.`
+    : 'روی کارت‌ها به ترتیب اتفاق‌ها بزن تا در جایگاه‌ها قرار بگیرند.';
+  const g = $('cardsGrid'); g.innerHTML = '';
+  cards.forEach(ev => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'event-card';
+    b.innerHTML = '<div class="event-emoji"></div><div class="event-text"></div>';
+    b.firstChild.textContent = ev.e; b.lastChild.textContent = ev.t;
+    b.onclick = () => select(ev); ev.btn = b; g.appendChild(b);
+  });
+}
+function select(ev) {
+  if (locked || picked.length >= S.events.length || picked.includes(ev)) return;
+  picked.push(ev); sync();
+}
+function sync() {   /* فقط وضعیت را به‌روز می‌کند؛ کارت‌ها از نو ساخته نمی‌شوند */
+  cards.forEach(ev => ev.btn.disabled = picked.includes(ev));
+  const box = $('answerSlots'); box.innerHTML = '';
+  for (let i = 0; i < S.events.length; i++) {
+    const p = picked[i], el = document.createElement(p ? 'button' : 'div');
+    el.className = 'slot' + (p ? ' filled' : '');
+    const n = document.createElement('span'); n.className = 'slot-number'; n.textContent = fa(i + 1); el.appendChild(n);
+    if (p) {
+      const em = document.createElement('span'); em.className = 'slot-emoji'; em.textContent = p.e;
+      const t = document.createElement('span'); t.className = 'event-text'; t.textContent = p.t;
+      el.append(em, t); el.type = 'button'; el.setAttribute('aria-label', 'برداشتن جایگاه ' + fa(i + 1));
+      el.onclick = () => { if (!locked) { picked.splice(i, 1); fixes++; sync(); } };
+    } else { const t = document.createElement('span'); t.textContent = 'جایگاه خالی'; el.appendChild(t); }
+    box.appendChild(el);
+  }
+  $('undoBtn').disabled = $('resetBtn').disabled = locked || !picked.length;
+  const full = picked.length === S.events.length;
+  $('submitBtn').disabled = !full;
+  $('submitBtn').textContent = full ? 'ثبت پاسخ نهایی ✓' : `ثبت پاسخ نهایی (${fa(picked.length)} از ${fa(S.events.length)})`;
+}
+$('undoBtn').onclick = () => { if (!locked && picked.length) { picked.pop(); fixes++; sync(); } };
+$('resetBtn').onclick = () => { if (!locked && picked.length) { fixes += picked.length; picked = []; sync(); } };
+$('replayBtn').onclick = () => { if (locked) return; replays++; showScreen('story'); playStory(); };  /* پاسخ‌های فعلی حفظ می‌شوند */
+$('textBtn').onclick = e => {
+  const on = !document.body.classList.toggle('notext');
+  e.currentTarget.setAttribute('aria-pressed', on);
+  const d = load(); d.showText = on; save(d);
+};
+
+/* ---------- نتیجه و امتیازدهی ---------- */
+function score() {
+  const n = S.events.length; let pos = 0, pairs = 0;
+  picked.forEach((e, i) => {
+    if (e === S.events[i]) pos++;
+    if (i < n - 1 && e.order && picked[i + 1].order === e.order + 1) pairs++;  /* ترتیب نسبی درست، حتی اگر جایگاه اشتباه باشد */
+  });
+  const acc = (pos + pairs) / (2 * n - 1);
+  return { pos, pairs, acc, stars: pos === n ? 3 : acc >= .5 ? 2 : 1 };
+}
+$('submitBtn').onclick = () => {
+  if (picked.length !== S.events.length || locked) return;
+  locked = true; seconds = Math.max(0, Math.round((Date.now() - t0) / 1000));
+  const r = score(), n = S.events.length;
+  const d = load(), o = d[S.id] || { stars:0, tries:0, best:null };
+  d[S.id] = { stars:Math.max(o.stars, r.stars), tries:o.tries + 1, best:r.stars === 3 ? Math.min(o.best ?? 1e9, seconds) : o.best, last:{ pos:r.pos, replays, fixes, seconds } };
+  save(d);
+  $('scoreValue').textContent = `${fa(r.pos)} از ${fa(n)}`; $('replayValue').textContent = fa(replays); $('timeValue').textContent = fa(seconds);
+  const [ic, ti, ms] = r.stars === 3 ? ['🏆', 'همه اتفاق‌ها درست بودند!', 'ترتیب قصه را عالی به خاطر سپردی.']
+    : r.stars === 2 ? ['🌟', 'تلاش خوبی بود!', 'بخش زیادی از ترتیب قصه را درست یادت بود. یک بار دیگر امتحان کن.']
+    : ['🌱', 'یک بار دیگر تمرین کن!', 'با گوش‌دادن دوباره می‌توانی ترتیب اتفاق‌ها را بهتر به خاطر بسپاری.'];
+  $('resultIcon').textContent = ic; $('resultTitle').textContent = ti; $('resultMessage').textContent = ms;
+  const list = $('resultList'); list.innerHTML = '';
+  S.events.forEach((ev, i) => {
+    const p = picked[i], ok = p === ev, row = document.createElement('div');
+    row.className = 'result-item ' + (ok ? 'correct' : 'wrong');
+    const em = document.createElement('span'); em.className = 'mini-emoji'; em.textContent = p.e;
+    const tx = document.createElement('span');
+    tx.textContent = `${fa(i + 1)}. ` + (ok ? p.t : `${p.order ? '' : '(این اتفاق در قصه نبود) '}جای درست: ${ev.e} ${ev.t}`);
+    const mk = document.createElement('strong'); mk.textContent = ok ? '✓' : '✗'; mk.style.marginRight = 'auto';
+    row.append(em, tx, mk); list.appendChild(row);
+  });
+  const next = STORIES[STORIES.indexOf(S) + 1];
+  $('nextBtn').style.display = next && next.ok !== false ? '' : 'none';
+  showScreen('result');
+};
+
+/* ---------- ناوبری ---------- */
+$('startBtn').onclick = begin;
+$('againBtn').onclick = begin;
+$('nextBtn').onclick = () => { S = STORIES[STORIES.indexOf(S) + 1]; begin(); };
+$('homeBtn').onclick = () => { audio.pause(); clearTimeout(endTimer); renderPicker(); showScreen('intro'); };
+
+if (load().showText === false) { document.body.classList.add('notext'); $('textBtn').setAttribute('aria-pressed', 'false'); }
+renderPicker();
+</script>
+</body>
+</html>
