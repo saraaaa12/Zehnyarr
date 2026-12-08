@@ -1,25 +1,68 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f4ff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ff">
 <title>حافظه دیداری | ذهن‌یار</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--ink:#38344b;--muted:#817b91;--purple:#8875cf;--purple-dark:#6d5ab4;--lilac:#eee9ff;--pink:#ffe8ef;--mint:#e3f5ed;--paper:#fffefa;--line:#eeeaf3}
-*{box-sizing:border-box}body{margin:0;background:#faf8ff;color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.8}.page{max-width:920px;margin:auto;padding:0 24px}a{color:inherit;text-decoration:none}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(125,110,160,.12)}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900}.brand-mark{width:42px;height:42px;border-radius:15px;background:#eee8ff;display:grid;place-items:center;font-size:23px;box-shadow:inset 0 -3px 0 #ddd3fb}.back{font-size:13px;color:var(--purple-dark);font-weight:700}
-.hero{text-align:center;padding:52px 0 28px}.eyebrow{display:inline-block;background:#f0ebff;color:#7462b7;border-radius:30px;padding:5px 13px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(28px,5vw,39px);margin:13px 0 4px;font-weight:900}.hero p{margin:0;color:var(--muted);font-size:14px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 34px}.game{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:23px;min-height:250px;display:flex;flex-direction:column;transition:.2s}.game:hover{transform:translateY(-4px);box-shadow:0 13px 28px #51456d0d;border-color:#ddd5f3}.icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;margin-bottom:15px}.lav{background:var(--lilac)}.rose{background:var(--pink)}.game h2{font-size:19px;margin:0 0 5px}.game p{font-size:13px;color:#888296;margin:0 0 17px}.go{margin-top:auto;color:var(--purple-dark);font-size:13px;font-weight:800}.note{background:#f1edff;border-radius:17px;padding:15px 18px;color:#70658e;font-size:12px;margin-bottom:35px}.note b{color:#5e518f}
-@media(max-width:600px){.page{padding:0 17px}.hero{padding:38px 0 20px}.games{grid-template-columns:1fr;gap:13px}.game{min-height:205px;padding:19px}}
+:root{--ink:#38344b;--muted:#898397;--purple:#8875cf;--purple2:#6d5ab4;--lilac:#eee9ff;--pink:#ffe8ef;--mint:#e3f5ed;--yellow:#fff3ce;--paper:#fffefa;--line:#eeeaf3;--green:#4c9a78;--red:#cf7188}
+*{box-sizing:border-box}body{margin:0;background:#faf8ff;color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;line-height:1.8}.wrap{max-width:920px;margin:auto;padding:0 22px 40px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eeeaf3}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;text-decoration:none;color:var(--ink)}.mark{width:40px;height:40px;border-radius:14px;background:var(--lilac);display:grid;place-items:center;font-size:23px}.back{font-size:13px;color:var(--muted);text-decoration:none;font-weight:600}.back:hover{color:var(--purple2)}
+main{padding-top:30px}.heading{text-align:center;margin:8px auto 22px}.eyebrow{display:inline-block;background:var(--lilac);color:var(--purple2);border-radius:30px;padding:4px 13px;font-size:11px;font-weight:800}.heading h1{font-size:clamp(25px,4vw,34px);margin:10px 0 3px;font-weight:900;letter-spacing:-.7px}.heading p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:570px;margin:0 auto 18px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:19px;font-weight:900;line-height:1.4}
+.game-panel{max-width:650px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:0 12px 35px #51456d0b}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.level{font-size:12px;font-weight:800;color:var(--purple2);background:#f1edff;padding:6px 12px;border-radius:20px}.progress{height:7px;background:#f0edf5;border-radius:20px;overflow:hidden;flex:1;max-width:220px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a99ae6,#8875cf);border-radius:20px;transition:width .25s}.message{min-height:55px;text-align:center;margin:5px auto 14px}.message strong{display:block;font-size:16px}.message span{display:block;font-size:12px;color:var(--muted)}
+.board{width:min(100%,390px);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}.cell{aspect-ratio:1;border:1px solid #e8e3f0;border-radius:17px;background:#f5f2fa;cursor:pointer;position:relative;transition:background .16s,transform .16s,border-color .16s;box-shadow:inset 0 -3px 0 #eae6f0}.cell:hover:not(:disabled){transform:translateY(-2px);border-color:#cfc4ef}.cell:focus-visible{outline:3px solid #a99ae6;outline-offset:3px}.cell:disabled{cursor:default}.cell.lit{background:#dcd3ff;border-color:#b9a9f1;box-shadow:inset 0 -3px 0 #c6b8f5,0 0 0 3px #eee9ff}.cell.lit:after{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:#705cb8;font-size:clamp(22px,5vw,32px);animation:pop .25s ease}.cell.chosen{background:#e4f4ec;border-color:#9bd0b6;box-shadow:inset 0 -3px 0 #c8e8d8}.cell.chosen:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#438c6a;font-size:25px;font-weight:900}.cell.wrong{background:#ffedf1;border-color:#e8a9b8}.cell.wrong:after{content:'×';position:absolute;inset:0;display:grid;place-items:center;color:#c76580;font-size:29px;font-weight:800}@keyframes pop{from{transform:scale(.6);opacity:.4}to{transform:scale(1);opacity:1}}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:13px;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.18s}.btn:focus-visible{outline:3px solid #a99ae6;outline-offset:3px}.primary{background:var(--purple);color:white;box-shadow:0 5px 13px #8875cf30}.primary:hover{background:var(--purple2);transform:translateY(-1px)}.secondary{background:#f2eff8;color:#6f6881}.secondary:hover{background:#eae5f5}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.helper{text-align:center;color:#a09aab;font-size:10px;margin:13px 0 0}.result{display:none;max-width:650px;margin:15px auto 0;padding:16px 18px;border-radius:17px;text-align:center;background:var(--mint);color:#477c65}.result.show{display:block}.result strong{font-size:15px}.result p{margin:3px 0 0;font-size:12px}.how{max-width:650px;margin:20px auto 0;padding:15px 18px;border-radius:17px;background:#f1edff;color:#71678d;display:flex;gap:12px;align-items:flex-start;font-size:12px}.how b{color:#5d518c}.how-icon{font-size:22px;line-height:1.5}footer{text-align:center;color:#aaa4b4;font-size:10px;padding-top:25px}
+@media(max-width:520px){.wrap{padding:0 14px 28px}header{height:66px}.brand{font-size:18px}.mark{width:36px;height:36px}.game-panel{padding:16px 12px;border-radius:21px}.board{gap:7px;width:min(100%,350px)}.cell{border-radius:13px}.stats{gap:7px}.stat{padding:8px 5px}.stat strong{font-size:17px}.heading{margin-bottom:18px}.message strong{font-size:15px}}
 </style>
 </head>
-<body><div class="page">
-<header><a class="brand" href="index.html"><span class="brand-mark">🧠</span><span>ذهن‌یار</span></a><a class="back" href="index.html">← بازگشت به صفحه اصلی</a></header>
-<main><section class="hero"><span class="eyebrow">✦ تمرین حافظه دیداری</span><h1>کدوم بازی رو انتخاب می‌کنی؟</h1><p>یکی از بازی‌ها رو انتخاب کن و ببین چقدر به جزئیات دقت می‌کنی.</p></section>
-<section class="games" aria-label="بازی‌های حافظه دیداری">
-<a class="game" href="visual_memory_game.html"><span class="icon lav">🖼️</span><h2>ردّ تصویر</h2><p>تصاویر و جای آن‌ها را به خاطر بسپار و بعد آن‌ها را پیدا کن.</p><span class="go">شروع بازی ←</span></a>
-<a class="game" href="visual_memory_cards.html"><span class="icon rose">🔎</span><h2>شکارچی تصویر</h2><p>تصاویر را ببین و از میان گزینه‌ها، تصویرهایی را که به خاطر سپرده‌ای انتخاب کن.</p><span class="go">شروع بازی ←</span></a>
-</section><div class="note"><b>یادت باشه:</b> لازم نیست عجله کنی؛ با دقت نگاه کن و از بازی لذت ببر 🌱</div></main>
-</div></body></html>
+<body>
+<div class="wrap">
+<header><a class="brand" href="index.html"><span class="mark">🧠</span><span>ذهن‌یار</span></a><a class="back" href="index.html">← بازگشت به بازی‌ها</a></header>
+<main>
+<section class="heading"><span class="eyebrow">بازی شماره ۱ · تمرین حافظه</span><h1>ردّ تصویر 👀</h1><p>جای خانه‌های روشن را به خاطر بسپار و دوباره پیدایشان کن.</p></section>
+<section class="stats" aria-label="آمار بازی"><div class="stat"><small>امتیاز</small><strong id="score">۰</strong></div><div class="stat"><small>مرحله</small><strong id="round">۱</strong></div><div class="stat"><small>بهترین رکورد</small><strong id="best">۰</strong></div></section>
+<section class="game-panel" aria-label="صفحه بازی">
+ <div class="topline"><span class="level" id="level">شروع بازی</span><div class="progress" aria-label="پیشرفت مرحله"><span id="progress"></span></div></div>
+ <div class="message" aria-live="polite"><strong id="title">آماده‌ای؟</strong><span id="desc">روی دکمه شروع بزن تا بازی آغاز شود.</span></div>
+ <div class="board" id="board" aria-label="جدول چهار در چهار"></div>
+ <div class="actions"><button class="btn primary" id="start">شروع بازی</button><button class="btn secondary" id="check" disabled>بررسی پاسخ</button></div>
+ <p class="helper" id="helper">در هر مرحله، چند خانه روشن می‌شوند. جای آن‌ها را به خاطر بسپار.</p>
+</section>
+<section class="result" id="result" aria-live="polite"><strong id="resultTitle">آفرین!</strong><p id="resultText"></p></section>
+<aside class="how"><span class="how-icon">💡</span><div><b>چطور بازی کنیم؟</b><br>اول خانه‌های بنفش را با دقت نگاه کن. وقتی پنهان شدند، همان خانه‌ها را انتخاب کن و در پایان «بررسی پاسخ» را بزن. با هر مرحله، تعداد خانه‌ها بیشتر می‌شود.</div></aside>
+</main><footer>ذهن‌یار · هر تمرین، یک تجربه‌ی تازه است ✨</footer>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), board=$('board');
+ const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ let round=1,score=0,targets=[],chosen=new Set(),phase='idle',best=0,showTimer=null;
+ try{best=Number(localStorage.getItem('zehnyar_visual_best')||0)}catch(e){}
+ $('best').textContent=fa(best);
+ for(let i=0;i<16;i++){const b=document.createElement('button');b.className='cell';b.type='button';b.disabled=true;b.setAttribute('aria-label','خانه '+fa(i+1));b.addEventListener('click',()=>pick(i));board.appendChild(b)}
+ const cells=[...board.children];
+ function say(t,d){$('title').textContent=t;$('desc').textContent=d}
+ function setProgress(){ $('progress').style.width=Math.min(100,(round-1)*10)+'%'; }
+ function startRound(){
+  clearTimeout(showTimer);chosen.clear();cells.forEach(c=>{c.className='cell';c.disabled=true});
+  const count=Math.min(3+round-1,10);targets=[];while(targets.length<count){let n=Math.floor(Math.random()*16);if(!targets.includes(n))targets.push(n)}
+  phase='show';$('level').textContent='مرحله '+fa(round);$('round').textContent=fa(round);$('check').disabled=true;$('start').disabled=true;$('start').textContent='در حال نمایش…';
+  say('با دقت نگاه کن!','خانه‌های روشن را به خاطر بسپار.');
+  targets.forEach(i=>cells[i].classList.add('lit'));
+  const duration=Math.max(1400,3000-(round-1)*100);
+  showTimer=setTimeout(()=>{cells.forEach(c=>{c.className='cell';c.disabled=false});phase='answer';$('start').disabled=true;$('start').textContent='نوبت توست';say('حالا نوبت توست','خانه‌هایی را که روشن بودند انتخاب کن.');$('helper').textContent='انتخاب‌شده: '+fa(chosen.size)+' از '+fa(targets.length);},duration);
+ }
+ function pick(i){if(phase!=='answer')return;if(chosen.has(i)){chosen.delete(i);cells[i].classList.remove('chosen')}else{chosen.add(i);cells[i].classList.add('chosen')}$('helper').textContent='انتخاب‌شده: '+fa(chosen.size)+' از '+fa(targets.length);$('check').disabled=chosen.size===0;}
+ function check(){if(phase!=='answer')return;phase='checked';let correct=0;targets.forEach(i=>{if(chosen.has(i))correct++});let wrong=[...chosen].filter(i=>!targets.includes(i)).length;let exact=correct===targets.length&&wrong===0;
+  targets.forEach(i=>{if(!chosen.has(i))cells[i].classList.add('lit')});[...chosen].filter(i=>!targets.includes(i)).forEach(i=>cells[i].classList.add('wrong'));cells.forEach(c=>c.disabled=true);
+  if(exact){score+=round*10;round++;$('score').textContent=fa(score);if(score>best){best=score;$('best').textContent=fa(best);try{localStorage.setItem('zehnyar_visual_best',String(best))}catch(e){}}$('resultTitle').textContent='همه را درست پیدا کردی! 🌟';$('resultText').textContent='امتیاز این مرحله: '+fa((round-1)*10)+' · آماده‌ای برای مرحله بعد؟';$('result').classList.add('show');say('عالی پیش رفتی!','در مرحله بعد، یک خانه بیشتر به خاطر بسپار.');$('start').disabled=false;$('start').textContent='مرحله بعد';$('check').disabled=true;setProgress();
+  }else{let lost=targets.length-correct;score=Math.max(0,score-Math.max(0,wrong)*2);$('score').textContent=fa(score);$('resultTitle').textContent='یک بار دیگر تمرین کن 🌱';$('resultText').textContent='از '+fa(targets.length)+' خانه، '+fa(correct)+' خانه را پیدا کردی.'; $('result').classList.add('show');say('این مرحله کامل نشد','اشکالی ندارد؛ دوباره تلاش کن و جای خانه‌ها را دقیق‌تر به خاطر بسپار.');$('start').disabled=false;$('start').textContent='تلاش دوباره';$('check').disabled=true;}
+ }
+ $('start').addEventListener('click',()=>{if(phase==='idle'){round=1;score=0;$('score').textContent='۰';$('result').classList.remove('show');setProgress();}else if(phase==='checked'&&$('resultTitle').textContent.startsWith('همه')){$('result').classList.remove('show')}else{$('result').classList.remove('show')}startRound()});
+ $('check').addEventListener('click',check);
+})();
+</script>
+</body></html>
+
