@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a2b5f">
+<title>باغ دوقلوها | ذهن‌یار</title>
+<style>
+@font-face{font-family:Vazirmatn;src:local('Vazirmatn'),url('fonts/Vazirmatn.woff2') format('woff2');font-display:swap}
+:root{--ink:#3b2d5c;--muted:#65597f;--paper:#fffaf1;--amber:#ffb83d;--amber-d:#d98b12;--rose:#ff7aa2;--violet:#6a49c8;--lav:#efe7ff;--line:#e8dcf8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;user-select:none;-webkit-user-select:none;background-color:#2a2b5f;
+ background-image:radial-gradient(#ffffffaa 1px,transparent 1.6px),radial-gradient(#ffe6a8bb 1.4px,transparent 2px),linear-gradient(180deg,#25275a,#4a3f8c 55%,#86569f);
+ background-size:110px 110px,170px 170px,100% 100%;background-position:0 0,55px 70px,0 0;background-attachment:fixed}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.page{width:min(720px,100%);margin:auto;padding:14px 14px 30px}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900}.brand i{font-style:normal;width:40px;height:40px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;font-size:22px}
+.brand small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.panel{background:var(--paper);border-radius:30px;padding:22px;box-shadow:0 22px 50px rgba(10,6,45,.45);text-align:center}
+h1{font-size:clamp(25px,5.5vw,34px);margin:0 0 6px;line-height:1.6}.sub{color:var(--muted);line-height:2;font-size:15px;margin:0 0 12px}
+.hero{font-size:3.4rem;animation:flap 2.4s ease-in-out infinite}@keyframes flap{50%{transform:scale(1.1) rotate(-4deg)}}
+.tip{background:#fff3d6;color:#7a5200;border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.9;margin:8px 0 16px}
+.modes{display:grid;gap:12px}
+.mode{display:flex;align-items:center;gap:14px;text-align:right;background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;color:var(--ink);box-shadow:0 5px 0 #eadff8;width:100%;min-height:84px}
+.mode:active{transform:translateY(3px);box-shadow:0 2px 0 #eadff8}
+.mode .ic{font-size:2.4rem;flex:none;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:#ffe8b8}
+.mode:nth-child(2) .ic{background:#d6f2e8}.mode:nth-child(3) .ic{background:#ffdbe5}
+.mode b{display:block;font-size:17px}.mode span{font-size:13px;color:var(--muted);line-height:1.8}.mode em{display:block;font-style:normal;font-size:13px;margin-top:2px}
+.note{font-size:12px;color:var(--muted);margin:16px 0 0;line-height:1.9}
+.hud{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 0;pointer-events:none}
+.hud b,.hud .pill{background:#fffe;color:var(--ink);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:800}
+.back{background:#fffe;color:var(--ink);border-radius:14px;padding:8px 14px;font-weight:800;pointer-events:auto}
+#play{position:fixed;inset:0;height:100dvh;z-index:5;background:#2a2b5f}body.playing{overflow:hidden;overscroll-behavior:none}
+#area{position:absolute;inset:0;display:flex;direction:ltr;overflow:hidden;touch-action:none}
+.half{position:relative;flex:1}#hL{background:linear-gradient(#ffe3ec,#ffbfd3)}#hRt{background:linear-gradient(#d9f3ee,#a9e0d5)}
+.half::after{content:attr(data-l);position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:0;right:0;text-align:center;font-size:13px;font-weight:800;color:#3b2d5c88}
+.mid{position:absolute;top:0;bottom:0;left:calc(50% - 2px);width:4px;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 20px);pointer-events:none}
+#ov{position:absolute;inset:0;pointer-events:none}
+#ov polyline{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.bug{position:absolute;left:0;top:0;font-size:34px;margin:-19px 0 0 -19px;pointer-events:none}
+#msg{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);left:0;right:0;z-index:3;text-align:center;direction:rtl;font-weight:800;font-size:15px;padding:0 12px;pointer-events:none;color:#3b2d5c;text-shadow:0 1px 0 #fff}
+.item{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;font-size:54px;line-height:1;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0002;animation:pop .3s}
+.item.hit{background:#fff2b8;transform:scale(1.12)}
+@keyframes pop{from{transform:scale(.3)}}
+.drum{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;font-size:66px;line-height:1;border-radius:50%;background:#fff;box-shadow:0 7px 0 #0002;transition:.1s}
+.drum.lit{background:#ffd666;transform:scale(1.12)}.drum.ok{background:#b6efc8}.drum.no{background:#ffc3c3}
+.basket{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:110px;margin-left:-55px;text-align:center;font-size:64px;line-height:1}
+.fruit{position:absolute;margin-left:-23px;font-size:42px;line-height:1}
+.hold{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);width:140px;height:140px;margin-left:-70px;border-radius:50%;background:#fff;font-size:58px;line-height:1;box-shadow:0 0 0 8px #fff6,0 8px 0 #0002;z-index:4;display:grid;place-items:center;touch-action:none}
+.hold small{display:block;font-size:13px;font-weight:800;color:var(--ink)}.hold.on{background:#ffd666;box-shadow:0 0 40px 14px #ffd666cc}
+.dark{position:absolute;inset:0;background:#120d3a;opacity:.9;transition:opacity .15s;pointer-events:none;z-index:2}
+.fly{background:#fff6c0;z-index:1}
+.ring{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:6px dashed #ffffffcc;display:grid;place-items:center;font-size:62px;line-height:1;pointer-events:none;z-index:4;transition:background .15s,box-shadow .15s}
+.ring.on{background:#ffd66699;box-shadow:0 0 44px 16px #ffd666cc;border-style:solid}
+.bat{background:#d9c6ff}.item.no{background:#ffb3b3}#msg{white-space:pre-line}
+#res{position:fixed;inset:0;background:#1a1445d9;display:grid;place-items:center;padding:16px;z-index:9}
+#res .box{background:var(--paper);border-radius:30px;padding:24px;max-width:420px;width:100%;text-align:center}
+.stars{font-size:2.6rem}.stats{display:grid;gap:8px;margin:14px 0}.stat{background:#f6f0ff;border-radius:14px;padding:10px;font-size:14px}.stat b{color:var(--violet)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--amber);color:#4a2a00;border-radius:18px;padding:12px 24px;font-weight:900;box-shadow:0 5px 0 var(--amber-d)}
+.btn2{background:var(--lav);color:var(--violet);border-radius:16px;padding:12px 20px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="topbar"><div class="brand"><i>🧠</i><div>ذهن‌یار<small>بازی‌های تقویت مهارت‌های شناختی</small></div></div></header>
+
+ <main id="home" class="panel">
+  <div class="hero">🦋🦋</div>
+  <h1>باغ دوقلوها</h1>
+  <p class="sub">دو دست، دو دوقلو! در این بازی‌ها هر دو دست باید با هم کار کنند.</p>
+  <div class="tip">گوشی یا تبلت را با دو دست بگیر. با شست یا انگشت اشاره‌ی دست چپ، سمت چپ صفحه را لمس کن و با دست راست، سمت راست را.</div>
+  <div class="modes" id="modes">
+   <button class="mode" data-m="1"><div class="ic">🧺</div><div><b>سبدهای دوقلو</b><span>میوه‌ها هم‌زمان از دو طرف می‌افتند. با هر دست یک سبد را حرکت بده!</span><em id="s1"></em></div></button>
+   <button class="mode" data-m="2"><div class="ic">🏮</div><div><b>فانوس و کرم شب‌تاب</b><span>یک دست فانوس متحرک را دنبال می‌کند و دست دیگر کرم‌های شب‌تاب را می‌گیرد؛ ولی به خفاش‌ها دست نزن!</span><em id="s2"></em></div></button>
+   <button class="mode" data-m="3"><div class="ic">🐞</div><div><b>مسیر دوقلو</b><span>با هر دو دست، دو کفشدوزک را هم‌زمان از دو مسیر بالا ببر.</span><em id="s3"></em></div></button>
+  </div>
+  <p class="note">این بازی یک تمرین سرگرم‌کننده برای هماهنگی دو دست است و ابزار تشخیص یا درمان نیست. ستاره‌ها فقط بازخورد بازی‌اند. اگر نگرانی‌ای درباره‌ی رشد حرکتی کودک دارید، با متخصص مشورت کنید.</p>
+ </main>
+
+ <section id="play" hidden>
+  <div class="hud"><button class="back" id="back">▶ بازگشت</button><b id="hT"></b><span class="pill" id="hR2"></span></div>
+  <div id="area"></div>
+ </section>
+ <div id="res" hidden><div class="box">
+  <div class="stars" id="rS"></div><h1 id="rT" style="font-size:24px"></h1>
+  <div class="stats" id="rL"></div>
+  <div class="row"><button class="btn" id="again">دوباره 🔁</button><button class="btn2" id="menu">منو</button></div>
+ </div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const KEY='mindyar.twin.v2',ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},sv=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const area=$('#area');let G=0,T=[],ac;
+const after=(ms,f)=>{const id=setTimeout(f,Math.max(0,ms));T.push(id);return id};
+let raf=0;const stop=()=>{T.forEach(clearTimeout);T=[];G=0;cancelAnimationFrame(raf);window.onresize=null};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const fs=()=>{try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;const p=f&&f.call(e);p&&p.catch&&p.catch(()=>{})}catch(_){}};
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+const hud=(t,r)=>{$('#hT').textContent=t;$('#hR2').textContent=r};
+function beep(f,d=.12,t='sine',v=.25){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.6,n+d);
+ g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
+function home(){stop();document.body.classList.remove('playing');try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}$('#res').hidden=true;$('#play').hidden=true;$('#home').hidden=false;const d=ld();
+ [1,2,3].forEach(m=>$('#s'+m).textContent=d[m]?'بهترین: '+'⭐'.repeat(d[m]):'')}
+function start(m){stop();G=m;document.body.classList.add('playing');fs();$('#res').hidden=true;$('#home').hidden=true;$('#play').hidden=false;
+ area.innerHTML='<div class="half" id="hL" data-l="دست چپ"></div><div class="half" id="hRt" data-l="دست راست"></div><div class="mid"></div><div id="ov"></div><div id="msg"></div>';
+ area.onpointerdown=area.onpointermove=area.onpointerup=area.onpointercancel=null;
+ [null,m1,m2,m3][m]()}
+function fin(m,stars,title,stats){stop();const d=ld();d[m]=Math.max(d[m]||0,stars);sv(d);last=m;
+ $('#rS').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);$('#rT').textContent=title;
+ $('#rL').innerHTML=stats.map(s=>`<div class="stat">${s[0]}: <b>${s[1]}</b></div>`).join('');$('#res').hidden=false}
+let last=1;
+$('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){beep(660,.1);start(+b.dataset.m)}};
+$('#back').onclick=home;$('#menu').onclick=home;$('#again').onclick=()=>start(last);
+
+/* ---------- ۱) سبدهای دوقلو: هر دست یک سبد ---------- */
+function m1(){
+ const PER=12,FR={L:['🍎','🍊','🍓'],R:['🍐','🍋','🍇']},BW=110;
+ const r=area.getBoundingClientRect(),w=r.width,h=r.height,hw=w/2;
+ let spawned=0,wave=0,caught={L:0,R:0},missed=0,fr=[],ptr={L:null,R:null},bx={L:hw/2,R:hw/2},last=performance.now();
+ const half=s=>$(s==='L'?'#hL':'#hRt'),bk={};
+ ['L','R'].forEach(s=>{const b=document.createElement('div');b.className='basket';b.textContent='🧺';half(s).appendChild(b);bk[s]=b});
+ const setB=s=>bk[s].style.left=bx[s]+'px';setB('L');setB('R');
+ const bt=bk.L.getBoundingClientRect().top-r.top+8;       /* خط گرفتن میوه */
+ const upd=()=>hud('سبدهای دوقلو','🍎 '+fa(caught.L+caught.R)+' از '+fa(PER*2));
+ const mv=(s,e)=>{bx[s]=Math.max(BW/2,Math.min(hw-BW/2,e.clientX-r.left-(s==='R'?hw:0)));setB(s)};
+ area.onpointerdown=e=>{if(G!==1)return;const s=(e.clientX-r.left)<hw?'L':'R';if(ptr[s]==null){ptr[s]=e.pointerId;try{area.setPointerCapture(e.pointerId)}catch(_){}}mv(s,e)};
+ area.onpointermove=e=>{const s=ptr.L===e.pointerId?'L':ptr.R===e.pointerId?'R':null;if(s&&G===1)mv(s,e)};
+ area.onpointerup=area.onpointercancel=e=>{if(ptr.L===e.pointerId)ptr.L=null;if(ptr.R===e.pointerId)ptr.R=null};
+ const spawn=(s,v)=>{spawned++;const x=40+Math.random()*(hw-80),el=document.createElement('div');el.className='fruit';el.textContent=rnd(FR[s]);el.style.left=x+'px';el.style.top='-50px';half(s).appendChild(el);fr.push({s,x,y:-50,v,el})};
+ const doWave=()=>{if(wave>=PER)return;const v=h*(.3+.22*wave/PER);spawn('L',v);if(wave%2)after(450,()=>spawn('R',v));else spawn('R',v);wave++;after(1500-wave*40,doWave)};
+ const tick=now=>{if(G!==1)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  fr=fr.filter(f=>{f.y+=f.v*dt;f.el.style.top=f.y+'px';
+   if(f.y>=bt&&f.y<=bt+36&&Math.abs(f.x-bx[f.s])<BW/2){caught[f.s]++;f.el.remove();beep(f.s==='L'?640:780,.12);upd();return false}
+   if(f.y>h){missed++;f.el.remove();return false}return true});
+  if(wave>=PER&&spawned>=PER*2&&!fr.length)return end();
+  raf=requestAnimationFrame(tick)};
+ const end=()=>{const c=caught.L+caught.R,q=c/(PER*2);
+  fin(1,q>=.8?3:q>=.55?2:1,q>=.8?'هر دو سبد پر شد!':q>=.55?'خیلی خوب بود!':'با تمرین بهتر می‌شود!',
+   [['میوه‌های گرفته‌شده',fa(c)+' از '+fa(PER*2)],['سبد دست چپ',fa(caught.L)+' از '+fa(PER)],['سبد دست راست',fa(caught.R)+' از '+fa(PER)]])};
+ upd();msg('با هر دست، سبد همان سمت را بکش و میوه‌ها را بگیر 🧺');after(3500,()=>msg(''));
+ after(900,()=>{last=performance.now();doWave();raf=requestAnimationFrame(tick)})}
+
+/* ---------- ۲) فانوس و کرم شب‌تاب: یک دست دنبال می‌کند، دست دیگر می‌گیرد ---------- */
+function m2(){
+ const PER=8,RR=80,name={L:'چپ',R:'راست'};
+ const LV=[{gap:1500,life:2400,bat:0,mv:0},{gap:1300,life:2000,bat:.25,mv:.5},{gap:900,life:1800,bat:.3,mv:.9},{gap:700,life:1500,bat:.35,mv:1.3}];
+ const r=area.getBoundingClientRect(),h=r.height,hw=r.width/2,half=s=>$(s==='L'?'#hL':'#hRt');
+ let li=0,hs,ts,ring,dk,fp=null,pid=null,holding=false,active=false,started=false,idx=0,pend=0,tl=0,last=performance.now(),lastLost=0;
+ let caught=0,fireN=0,batN=0,avoided=0,lost=0,onMs=0,actMs=0;
+ area.onpointerdown=e=>{if(G!==2)return;const x=e.clientX-r.left,s=x<hw?'L':'R';
+  if(s===hs&&pid==null){pid=e.pointerId;try{area.setPointerCapture(e.pointerId)}catch(_){}fp=[x-(s==='R'?hw:0),e.clientY-r.top]}};
+ area.onpointermove=e=>{if(e.pointerId===pid)fp=[e.clientX-r.left-(hs==='R'?hw:0),e.clientY-r.top]};
+ area.onpointerup=area.onpointercancel=e=>{if(e.pointerId===pid){pid=null;fp=null}};
+ const startLevel=()=>{const L=LV[li];hs=li%2?'R':'L';ts=li%2?'L':'R';fp=null;pid=null;holding=false;active=false;started=false;idx=0;pend=0;tl=performance.now();
+  ['L','R'].forEach(s=>half(s).querySelectorAll('.ring,.dark,.fly').forEach(x=>x.remove()));
+  ring=document.createElement('div');ring.className='ring';ring.textContent='🏮';half(hs).appendChild(ring);
+  dk=document.createElement('div');dk.className='dark';half(ts).appendChild(dk);
+  hud('فانوس و کرم شب‌تاب','مرحله '+fa(li+1)+' از '+fa(LV.length));
+  msg('دست '+name[hs]+': انگشتت را روی فانوس بگذار'+(L.mv?' و همراهش حرکت کن':'')+'\nدست '+name[ts]+': کرم‌های شب‌تاب ✨ را بگیر'+(L.bat?' و به 🦇 دست نزن!':''))};
+ const spawn=()=>{if(idx>=PER||!active)return;idx++;const L=LV[li],bat=Math.random()<L.bat,el=document.createElement('button');
+  el.className='item fly'+(bat?' bat':'');el.textContent=bat?'🦇':'✨';
+  const y0=$('.hud').getBoundingClientRect().bottom+100,y1=h-120;el.style.left=(60+Math.random()*(hw-120))+'px';el.style.top=(y0+Math.random()*Math.max(40,y1-y0))+'px';
+  bat?batN++:fireN++;pend++;let alive=true;
+  el.onpointerdown=ev=>{ev.preventDefault();if(!alive||!holding)return;alive=false;pend--;
+   if(bat){el.classList.add('no');beep(150,.25,'sawtooth',.15);msg('🦇 اشتباه! به خفاش دست نزن')}else{caught++;el.classList.add('hit');beep(880,.15)}
+   after(220,()=>el.remove())};
+  half(ts).appendChild(el);
+  after(L.life,()=>{if(alive){alive=false;pend--;if(bat)avoided++;el.remove()}});after(L.gap,spawn)};
+ const endLevel=()=>{active=false;holding=false;ring.classList.remove('on');li++;
+  if(li<LV.length){msg('🔄 آفرین! مرحله‌ی بعد، جای دست‌ها عوض می‌شود');after(1800,startLevel)}
+  else{const tot=fireN+batN,q=(caught+avoided)/tot,pct=actMs?onMs/actMs:0;
+   fin(2,q>=.8&&pct>=.8?3:q>=.6?2:1,q>=.8&&pct>=.8?'یک دست دقیق دنبال کرد و دست دیگر دقیق گرفت!':q>=.6?'خیلی خوب بود!':'با تمرین بهتر می‌شود!',
+    [['کرم‌های شب‌تاب گرفته‌شده',fa(caught)+' از '+fa(fireN)],['خفاش‌های نادیده‌گرفته‌شده',fa(avoided)+' از '+fa(batN)],
+     ['زمان روشن ماندن فانوس',fa(Math.round(pct*100))+'٪'],['دفعات از دست رفتن نور',fa(lost)]])}};
+ const tick=now=>{if(G!==2)return;const dt=now-last;last=now;
+  if(ring){const L=LV[li],s=(now-tl)/1000,k=Math.min(1,(now-tl)/2500);
+   const cx=hw/2+hw*.26*k*Math.sin(L.mv*s),cy=h*.62+h*.14*k*Math.sin(1.3*L.mv*s+1);ring.style.left=cx+'px';ring.style.top=cy+'px';
+   const hold=!!fp&&Math.hypot(fp[0]-cx,fp[1]-cy)<RR;
+   if(hold!==holding){holding=hold;ring.classList.toggle('on',hold);dk.style.opacity=hold?0:.88;
+    if(hold){beep(440,.08);if(!started){started=true;active=true;after(500,spawn)}}
+    else if(active){beep(140,.15,'square',.1);if(now-lastLost>400){lost++;lastLost=now}}}
+   if(active){actMs+=dt;if(holding)onMs+=dt;if(idx>=PER&&pend===0)endLevel()}}
+  raf=requestAnimationFrame(tick)};
+ startLevel();raf=requestAnimationFrame(tick)}
+
+/* ---------- ۳) مسیر دوقلو: حرکت هم‌زمان دو دست ---------- */
+function m3(){
+ const NP=80,R=40,LEAD=9,LV=[{w:1,m:1,t:'آینه‌وار: دو دست به‌سمت هم یا از هم دور می‌شوند'},{w:2,m:1,t:'آینه‌وار با موج بیشتر'},{w:2,m:0,t:'هم‌جهت: هر دو دست یک‌طرف می‌روند'}];
+ let li=0,pauses=0,P,cur,ptr,done,lastP=0,sz=[0,0];
+ const place=s=>{$('#b'+s).style.transform=`translate(${P[s][cur[s]][0]}px,${P[s][cur[s]][1]}px)`};
+ const build=()=>{const r=area.getBoundingClientRect(),w=r.width,h=r.height,hw=w/2,A=Math.min(hw*.27,110),lv=LV[li],L=[],Rr=[],yb=h-Math.max(80,h*.1),yt=$('.hud').getBoundingClientRect().bottom+66;sz=[w,h];
+  for(let i=0;i<NP;i++){const t=i/(NP-1),y=yb-t*(yb-yt),x=hw/2+A*Math.sin(lv.w*2*Math.PI*t);L.push([x,y]);Rr.push([lv.m?w-x:x+hw,y])}
+  P={L,R:Rr};cur={L:0,R:0};ptr={L:null,R:null};done=false;const pl=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+  $('#ov').innerHTML=`<svg width="${w}" height="${h}"><polyline id="pL" points="${pl(L)}"/><polyline id="pR" points="${pl(Rr)}"/></svg><span class="bug" id="bL">🐞</span><span class="bug" id="bR">🐞</span>`;
+  place('L');place('R');hud('مسیر دوقلو','مرحله '+fa(li+1)+' از '+fa(LV.length));msg('هر دو انگشت را روی کفشدوزک‌ها بگذار و بالا ببر ↑');base=lv.t};
+ let base='';
+ area.onpointerdown=e=>{if(G!==3||done)return;const r=area.getBoundingClientRect(),s=(e.clientX-r.left)<r.width/2?'L':'R';
+  if(ptr[s]==null){ptr[s]=e.pointerId;try{area.setPointerCapture(e.pointerId)}catch(_){}}};
+ area.onpointermove=e=>{if(G!==3||done)return;const s=ptr.L===e.pointerId?'L':ptr.R===e.pointerId?'R':null;if(!s)return;
+  const r=area.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,o=s==='L'?'R':'L';let best=cur[s];
+  for(let i=cur[s];i<Math.min(NP,cur[s]+16);i++)if(Math.hypot(P[s][i][0]-x,P[s][i][1]-y)<R)best=i;
+  if(best>cur[s]){const cap=cur[o]+LEAD;
+   if(best>cap){best=cap;if(performance.now()-lastP>700){pauses++;lastP=performance.now();msg('⏸ منتظر دست دیگر باش!');beep(180,.1,'square',.1);after(900,()=>msg(base))}}
+   if(best>cur[s]){cur[s]=best;place(s)}}
+  if(cur.L===NP-1&&cur.R===NP-1){done=true;beep(880,.25);li++;
+   if(li<LV.length){msg('🎉 آفرین! مرحله‌ی بعد...');after(1200,build)}
+   else fin(3,pauses<=4?3:pauses<=12?2:1,pauses<=4?'دو دستت با هم هماهنگ حرکت کردند!':pauses<=12?'خیلی خوب بود!':'با تمرین بهتر می‌شود!',
+    [['مراحل کامل‌شده',fa(LV.length)+' از '+fa(LV.length)],['دفعات منتظرماندن یک دست',fa(pauses)]])}};
+ area.onpointerup=area.onpointercancel=e=>{if(ptr.L===e.pointerId)ptr.L=null;if(ptr.R===e.pointerId)ptr.R=null};
+ window.onresize=()=>{if(G===3&&!done&&cur&&cur.L===0&&cur.R===0){const r=area.getBoundingClientRect();if(Math.abs(r.width-sz[0])>30||Math.abs(r.height-sz[1])>30)build()}};
+ after(250,build)}
+home();
+</script>
+</body>
+</html>
+
