@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سایه گمشده | ذهن‌یار</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:18px;
+font-family:Tahoma,Arial;
+background:#f4f7ee;
+color:#314b40;
+text-align:center;
+}
+
+.wrap{
+max-width:650px;
+margin:auto;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+a,.btn{
+border:0;
+border-radius:14px;
+padding:10px 15px;
+background:#dceee2;
+color:#315b48;
+text-decoration:none;
+font:inherit;
+cursor:pointer;
+}
+
+.panel{
+background:white;
+border-radius:24px;
+padding:20px;
+margin:18px 0;
+box-shadow:0 8px 24px #355c4510;
+}
+
+h1{font-size:25px}
+
+.muted{
+color:#789087;
+font-size:14px;
+line-height:1.9;
+}
+
+.target{
+font-size:85px;
+background:#f3f8ed;
+border-radius:18px;
+padding:15px;
+margin:12px auto;
+width:150px;
+}
+
+.choices{
+display:grid;
+grid-template-columns:repeat(2,minmax(100px,1fr));
+gap:12px;
+}
+
+.choice{
+background:#f8faf6;
+border:2px solid #e4ede5;
+border-radius:18px;
+padding:15px;
+font-size:60px;
+cursor:pointer;
+}
+
+.choice:active{
+transform:scale(.97);
+}
+
+.sil{
+filter:grayscale(1) brightness(0);
+}
+
+#msg{
+min-height:30px;
+font-weight:bold;
+line-height:1.8;
+}
+
+.btn{
+background:#6b9b7b;
+color:white;
+margin:6px;
+}
+
+.progress{
+font-size:13px;
+color:#789087;
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<div class="top">
+<a href="index.html">⌂ منوی بازی‌ها</a>
+<span class="progress" id="progress"></span>
+</div>
+
+<section class="panel">
+
+<h1>🐰 سایه گمشده</h1>
+
+<p class="muted">
+به تصویر اصلی نگاه کن.
+حالا سایه‌ای را انتخاب کن که دقیقاً با آن مطابقت دارد.
+</p>
+
+<div>تصویر اصلی</div>
+
+<div class="target" id="target">🐰</div>
+
+<div class="choices" id="choices"></div>
+
+<p id="msg"></p>
+
+<button class="btn" id="next" hidden>
+مرحله بعدی ←
+</button>
+
+<p class="muted">
+برای انتخاب پاسخ، روی یکی از سایه‌ها بزن.
+</p>
+
+</section>
+</main>
+
+<script>
+
+const rounds=[
+
+['🐰',['🐱','🐰','🦊','🐻']],
+
+['🍎',['🍐','🍎','🍓','🍊']],
+
+['🚗',['🚕','🚙','🚗','🚌']],
+
+['🐟',['🐬','🐠','🐟','🦈']],
+
+['🌷',['🌻','🌹','🌷','🌼']],
+
+['🦋',['🐝','🦋','🐞','🪲']]
+
+];
+
+let n=0;
+let locked=false;
+
+function render(){
+
+locked=false;
+
+document.getElementById('progress').textContent=
+`مرحله ${n+1} از ${rounds.length}`;
+
+document.getElementById('target').textContent=
+rounds[n][0];
+
+document.getElementById('msg').textContent='';
+
+document.getElementById('next').hidden=true;
+
+let arr=[...rounds[n][1]];
+
+arr.sort(()=>Math.random()-.5);
+
+let box=document.getElementById('choices');
+
+box.innerHTML='';
+
+arr.forEach(v=>{
+
+let b=document.createElement('button');
+
+b.className='choice';
+
+b.innerHTML=`<span class="sil">${v}</span>`;
+
+b.onclick=()=>choose(v,b);
+
+box.appendChild(b);
+
+});
+
+}
+
+function choose(v,b){
+
+if(locked)return;
+
+let correct=v===rounds[n][0];
+
+if(correct){
+
+locked=true;
+
+document.getElementById('msg').textContent=
+'آفرین! سایه درست را پیدا کردی 🌟';
+
+document.getElementById('next').hidden=false;
+
+document.getElementById('next').textContent=
+n===rounds.length-1?'پایان بازی':'مرحله بعدی ←';
+
+}else{
+
+document.getElementById('msg').textContent=
+'این سایه درست نیست. دوباره به تصویر اصلی نگاه کن.';
+
+b.style.opacity='.35';
+
+b.disabled=true;
+
+}
+
+}
+
+document.getElementById('next').onclick=()=>{
+
+if(n<rounds.length-1){
+
+n++;
+
+render();
+
+}else{
+
+document.querySelector('.panel').innerHTML=`
+
+<h1>🎉 آفرین!</h1>
+
+<p>همه سایه‌ها را پیدا کردی.</p>
+
+<a class="btn" href="index.html">
+بازگشت به منو
+</a>
+
+<button class="btn" onclick="location.reload()">
+بازی دوباره
+</button>
+
+`;
+
+}
+
+};
+
+render();
+
+</script>
+
+</body>
+</html>
