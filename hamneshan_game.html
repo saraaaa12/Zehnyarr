@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6558c8">
+<title>هم‌نشان | بازی دیداری ذهن‌یار</title>
+<style>
+:root{--ink:#252544;--muted:#777792;--purple:#6558c8;--mint:#dff7ed;--yellow:#fff1b8;--pink:#ffe2eb;--bg:#f6f5ff;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#f6f5ff,#eefaf7);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,select{font:inherit} button{cursor:pointer;border:0}
+.app{max-width:900px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:16px;background:var(--purple);color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 6px 16px #6558c833}
+h1{font-size:22px;margin:0} .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{background:white;border:1px solid #e8e5fb;border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.panel{background:#ffffffd9;border:1px solid #e9e7f7;border-radius:24px;padding:16px;box-shadow:0 10px 28px #4e47800d;margin-bottom:14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:9px;background:#eeedf7;border-radius:20px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;background:linear-gradient(90deg,#7b70e2,#43b99b);width:0;transition:width .25s}
+.small{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.playcard{min-width:0;min-height:265px;max-width:100%;overflow:hidden;background:#fff;border:2px solid #eeebfb;border-radius:26px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;justify-items:stretch;gap:8px;box-shadow:0 8px 20px #39335c0b}
+.symbol{width:100%;min-width:0;max-width:100%;padding:0;overflow:hidden;min-height:65px;border-radius:17px;background:#faf9ff;display:grid;place-items:center;font-size:clamp(28px,6vw,46px);border:1px solid #f0eef9;transition:transform .15s,background .15s}
+.symbol:active{transform:scale(.94)}.symbol.correct{background:#dff7ed;border:2px solid #38ad85;animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.cardlabel{grid-column:1/-1;color:#9693aa;font-size:11px;text-align:center;margin-bottom:2px}
+.prompt{text-align:center;font-weight:bold;font-size:16px;margin:8px 0}
+.feedback{min-height:26px;text-align:center;font-size:13px;font-weight:bold;color:#27966e}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.primary{background:var(--purple);color:white;padding:12px 20px;border-radius:15px;font-weight:bold;box-shadow:0 5px 12px #6558c833}
+.secondary{background:#f0effb;color:#5147a7;padding:11px 16px;border-radius:14px}
+.warning{background:#fff5d5;color:#86651c;padding:10px 13px;border-radius:14px;font-size:12px;line-height:1.8}
+.settings{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.settings label{font-size:12px;color:var(--muted)}select{background:white;border:1px solid #e5e2f5;border-radius:12px;padding:9px;color:var(--ink)}
+.levelgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.level{padding:10px 4px;border-radius:13px;background:#f0eff8;color:#77738e;font-weight:bold}
+.level.done{background:#dcf6ec;color:#218363}.level.current{background:#6558c8;color:#fff;outline:3px solid #dcd8ff}
+.hidden{display:none!important}.modal{text-align:center;padding:22px}.big{font-size:44px}
+footer{text-align:center;color:#a09db2;font-size:11px;padding:8px}
+@media(max-width:600px){.app{padding:11px}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.playcard{min-width:0;width:100%;min-height:225px;padding:8px;gap:6px;border-radius:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.symbol{min-width:0;width:100%;min-height:58px;border-radius:14px;font-size:clamp(25px,6vw,38px)}.levelgrid{grid-template-columns:repeat(5,1fr)}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>هم‌نشان</h1><div class="sub">بازی تمیز دیداری · ذهن‌یار</div></div></div>
+ <div class="pill" id="scorePill">امتیاز: ۰</div>
+</header>
+
+<section class="panel" id="home">
+ <div class="topline"><div><b>یک نماد مشترک پیدا کن!</b><div class="small">بین دو کارت فقط یک تصویر مشترک وجود دارد.</div></div><div class="pill">۳۰ مرحله</div></div>
+ <div class="settings" style="margin-top:14px">
+  <label for="category">مجموعه تصاویر:</label>
+  <select id="category">
+   <option value="all">همه تصاویر</option><option value="animals">حیوانات</option><option value="food">خوراکی‌ها</option><option value="toys">اسباب‌بازی‌ها</option><option value="nature">طبیعت</option><option value="objects">وسایل روزمره</option><option value="vehicles">وسایل نقلیه</option>
+  </select>
+  <label for="timer">زمان:</label>
+  <select id="timer"><option value="0">بدون محدودیت</option><option value="30">۳۰ ثانیه</option><option value="20">۲۰ ثانیه</option></select>
+ </div>
+ <div class="progress"><div class="bar" id="homeBar"></div></div>
+ <div class="topline"><span class="small" id="homeProgress">۰ از ۳۰ مرحله تکمیل شده</span><span class="small">پیشرفت روی همین دستگاه ذخیره می‌شود</span></div>
+ <div class="levelgrid" id="levels"></div>
+ <div class="controls"><button class="primary" id="startBtn">شروع بازی</button><button class="secondary" id="resetBtn">شروع دوباره از مرحله ۱</button></div>
+</section>
+
+<section class="panel hidden" id="game">
+ <div class="topline"><b id="levelTitle">مرحله ۱</b><span class="pill" id="symbolCount">۵ نماد در هر کارت</span><span class="pill" id="timerView">بدون زمان</span></div>
+ <div class="progress"><div class="bar" id="gameBar"></div></div>
+ <div class="prompt">نماد مشترک دو کارت را پیدا کن و روی آن بزن.</div>
+ <div class="cards">
+  <div class="playcard" id="cardA"><div class="cardlabel">کارت اول</div></div>
+  <div class="playcard" id="cardB"><div class="cardlabel">کارت دوم</div></div>
+ </div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="topline"><span class="small" id="roundScore">پاسخ درست: ۰</span><span class="small" id="timerHint">برای ادامه، نماد مشترک را لمس کن.</span></div>
+ <div class="controls"><button class="secondary" id="homeBtn">بازگشت به مراحل</button><button class="secondary" id="newPairBtn">کارت‌های تازه</button></div>
+</section>
+
+<section class="panel hidden modal" id="finish">
+ <div class="big">🎉</div><h2>آفرین! این مرحله تمام شد.</h2><p class="small" id="finishText"></p>
+ <div class="controls"><button class="primary" id="nextBtn">مرحله بعد</button><button class="secondary" id="finishHome">بازگشت به مراحل</button></div>
+</section>
+<div class="warning">این نسخه، نمونه اولیه آموزشی است. در هر دور دو کارت به‌صورت مستقل ساخته می‌شوند و دقیقاً یک نماد مشترک دارند. تعداد نمادها با پیشرفت مرحله بیشتر می‌شود.</div>
+<footer>ذهن‌یار · تمرین بازی‌محور مهارت‌های شناختی</footer>
+</div>
+<script>
+const bank={
+ animals:["🐱","🐶","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦆","🦉","🦋","🐢","🐬","🐙","🦖","🦒","🐘","🦓","🦩","🐝"],
+ food:["🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍒","🍑","🥝","🍍","🥭","🥕","🌽","🍄","🥑","🍕","🍔","🍟","🍿","🧁","🍩","🍪","🍭","🍉","🥨","🧀","🍞"],
+ toys:["🧸","🪁","🎈","⚽","🏀","🎾","🪀","🪅","🧩","🎲","🪀","🚂","🪆","🪇","🎯","🪄","🪅","🛝","🪀","🪁","🎨","🪀","🛴","🪃","🪀","🪁","🧸","🎳","🪀","🪁"],
+ nature:["🌳","🌲","🌴","🌵","🌷","🌻","🌼","🌹","🍀","🍁","🍂","🌈","☀️","🌙","⭐","⚡","☁️","❄️","🔥","🌊","💧","🌍","🌸","🌾","🍄","🌱","🌺","🪷","🌞","🌛"],
+ objects:["⌚","📚","✏️","✂️","🔑","🔔","🎒","🧸","🪑","🛏️","💡","📷","📱","☎️","🧦","👒","🧤","🧢","🪥","🧹","🧺","🪞","🕯️","🖍️","📌","🧷","🧴","🪣","🧸","🧯"],
+ vehicles:["🚗","🚕","🚌","🚎","🚓","🚑","🚒","🚚","🚜","🏎️","🚲","🛴","🛵","🏍️","🚂","✈️","🚀","🚁","🚢","⛵","🚤","🚠","🚡","🚃","🚐","🚛","🚙","🚘","🚍","🛺"]
+};
+const stages=[5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,8,8,8,8,8];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let completed=Number(localStorage.getItem("hamneshan_done")||0),score=Number(localStorage.getItem("hamneshan_score")||0),level=1,correct=0,shared="",timerId=null,remaining=0,active=false;
+const $=id=>document.getElementById(id);
+function updateHome(){
+ $("scorePill").textContent="امتیاز: "+fa(score);
+ $("homeProgress").textContent=fa(completed)+" از ۳۰ مرحله تکمیل شده";
+ $("homeBar").style.width=(completed/30*100)+"%";
+ $("levels").innerHTML="";
+ for(let i=1;i<=30;i++){let b=document.createElement("button");b.className="level"+(i<=completed?" done":"")+(i===Math.min(completed+1,30)?" current":"");b.textContent=fa(i);b.title="مرحله "+i+" · "+stages[i-1]+" نماد";b.onclick=()=>startLevel(i);$("levels").appendChild(b)}
+}
+function getPool(){
+ const c=$("category").value;
+ return c==="all"?Object.values(bank).flat():bank[c];
+}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function makePair(){
+ const n=stages[level-1],pool=[...new Set(getPool())];
+ if(pool.length<2*n-1){$("feedback").textContent="برای این مرحله نمادهای بیشتری لازم است.";return}
+ let p=shuffle(pool),common=p[0],left=[common,...p.slice(1,n)],right=[common,...p.slice(n,2*n-1)];
+ shared=common;renderCard("cardA",left);renderCard("cardB",right);
+ $("symbolCount").textContent=fa(n)+" نماد در هر کارت";
+ $("levelTitle").textContent="مرحله "+fa(level)+" از ۳۰";
+ $("gameBar").style.width=(level/30*100)+"%";
+ $("feedback").textContent="";active=true;startTimer();
+}
+function renderCard(id,items){
+ const el=$(id);el.innerHTML='<div class="cardlabel">'+(id==="cardA"?"کارت اول":"کارت دوم")+'</div>';
+ shuffle(items).forEach(sym=>{let b=document.createElement("button");b.className="symbol";b.type="button";b.textContent=sym;b.setAttribute("aria-label","نماد تصویری");b.onclick=()=>choose(sym,b);el.appendChild(b)});
+}
+function choose(sym,button){
+ if(!active)return;
+ if(sym===shared){
+  active=false;clearInterval(timerId);button.classList.add("correct");correct++;score+=10;localStorage.setItem("hamneshan_score",score);$("roundScore").textContent="پاسخ درست: "+fa(correct);
+  $("feedback").textContent="آفرین! نماد مشترک را پیدا کردی. ✨";
+  setTimeout(()=>{if(level===30){completed=30;saveDone();showFinish(true)}else{completed=Math.max(completed,level);saveDone();showFinish(false)}},650);
+ }else{
+  $("feedback").textContent="این یکی مشترک نیست؛ دوباره دقت کن. 🌱";
+  button.animate([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],220);
+ }
+}
+function saveDone(){localStorage.setItem("hamneshan_done",completed);updateHome()}
+function startTimer(){
+ clearInterval(timerId);let t=Number($("timer").value);remaining=t;
+ $("timerView").textContent=t?fa(t)+" ثانیه":"بدون زمان";
+ if(!t)return;
+ timerId=setInterval(()=>{if(!active){clearInterval(timerId);return}remaining--;$("timerView").textContent=fa(remaining)+" ثانیه";if(remaining<=0){clearInterval(timerId);active=false;$("feedback").textContent="زمان تمام شد؛ یک بار دیگر امتحان کن.";$("timerHint").textContent="می‌توانی کارت‌های تازه بگیری."}},1000);
+}
+function startLevel(n){
+ level=Math.max(1,Math.min(30,n));correct=0;
+ $("home").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");
+ $("roundScore").textContent="پاسخ درست: ۰";$("timerHint").textContent="نماد مشترک را لمس کن.";
+ makePair();window.scrollTo({top:0,behavior:"smooth"});
+}
+function showFinish(last){
+ $("game").classList.add("hidden");$("finish").classList.remove("hidden");
+ $("finishText").textContent=last?"همه ۳۰ مرحله را به پایان رساندی. امتیاز کل: "+fa(score):"مرحله "+fa(level)+" را با موفقیت گذراندی. امتیاز کل: "+fa(score);
+ $("nextBtn").textContent=last?"مشاهده مراحل":"رفتن به مرحله بعد";
+ $("nextBtn").onclick=()=>{if(last){$("finish").classList.add("hidden");$("home").classList.remove("hidden");updateHome()}else startLevel(level+1)};
+}
+function showHome(){clearInterval(timerId);active=false;$("game").classList.add("hidden");$("finish").classList.add("hidden");$("home").classList.remove("hidden");updateHome();window.scrollTo({top:0,behavior:"smooth"})}
+$("startBtn").onclick=()=>startLevel(Math.min(completed+1,30));
+$("homeBtn").onclick=showHome;$("finishHome").onclick=showHome;
+$("newPairBtn").onclick=()=>{if(!active&&remaining<=0)makePair();else if(active)makePair()};
+$("resetBtn").onclick=()=>{if(confirm("پیشرفت ۳۰ مرحله و امتیاز پاک شود؟")){completed=0;score=0;localStorage.removeItem("hamneshan_done");localStorage.removeItem("hamneshan_score");updateHome()}};
+$("category").onchange=()=>{if(!$("game").classList.contains("hidden"))makePair()};
+updateHome();
+</script>
+</body></html>
